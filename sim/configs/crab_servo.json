@@ -19,7 +19,7 @@
     "action_scale": 0.25,
     "action_clip": 1.0,
     "kp": 5,
-    "kv": 0.1,
+    "kv": 0,
     "torque_limit": null
   },
   "mjx": {
@@ -130,8 +130,8 @@
       1.5
     ],
     "action_delay_steps": [
-      4,
-      6
+      2,
+      4
     ],
     "push_interval_s": [
       4.0,

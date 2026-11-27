@@ -1,5 +1,23 @@
 """Run a trained policy on the REAL robot over Wi-Fi.
 
+The robot runs the esp repo's policy firmware (pio run -e policy_wifi -t upload). It streams joint angles + IMU
+at 50 Hz; this script builds the same observation the simulator gives the policy, runs the actor and sends the
+joint targets back. Observation, action scaling and joint order follow hexapod_env.py exactly.
+
+Start safe, in this order (robot on a stand, legs in the air, for steps 1-3):
+    python policy_bridge.py ../runs/crab_rand/best.pt --check-imu     # robot limp: tilt it, check the IMU axes
+    python policy_bridge.py ../runs/crab_rand/best.pt --dry-run       # robot limp: policy runs, nothing is sent
+    python policy_bridge.py ../runs/crab_rand/best.pt --stand         # torque on, hold the sim's stand pose
+    python policy_bridge.py ../runs/crab_rand/best.pt                 # stand 2 s, then the policy drives
+
+Keys while running (in this terminal):
+    w / s   forward / backward   (vx +/- 0.05 m/s)
+    a / d   left / right         (vy +/- 0.05 m/s)
+    q / e   turn left / right    (yaw +/- 0.1 rad/s)
+    r / f   body higher / lower      (height +/- 5 mm, if the policy has a height command)
+    h       heading hold on/off (uses the IMU gyro to keep walking straight when you're not turning)
+    space   stop (zero command)          p   pause policy: hold stand pose / resume
+    l       limp (torque off)            Ctrl+C  quit (robot moves to the stand pose by itself)
 """
 import argparse
 import os
@@ -24,6 +42,7 @@ SERVOCFG_FMT = "<4sHBB"               # magic speed acc reserved
 REG_FMT = "<4sBBBB"                   # magic op id reg value      (servo PID gains: 21 P, 22 D, 23 I)
 REGREPLY_FMT = "<4sBBh"               # magic id reg value
 GAIN_REGS = {"P": 21, "D": 22, "I": 23}
+TUNE_REGS = {"P": 21, "D": 22, "I": 23, "max_acc": 85, "ret_delay": 7}   # 85: undocumented max acceleration, factory 50
 STATE_SIZE, TARGET_SIZE = struct.calcsize(STATE_FMT), struct.calcsize(TARGET_FMT)
 assert (STATE_SIZE, TARGET_SIZE) == (118, 81)
 PS_TORQUE, PS_IMU_OK, PS_SERVOS_OK, PS_LOW_BATT, PS_FAILSAFE = 0x01, 0x02, 0x04, 0x08, 0x10
@@ -171,20 +190,20 @@ def reg_op(sock, robot, op, reg, value=0):
 
 
 def gains(args, sock, robot):
-    for name, val in (("P", args.set_p), ("D", args.set_d)):
+    for name, val in (("P", args.set_p), ("D", args.set_d), ("max_acc", args.set_max_acc), ("ret_delay", args.set_return_delay)):
         if val is not None:
             if not 0 <= val <= 254:
-                sys.exit(f"{name} gain must be 0..254")
-            res = reg_op(sock, robot, 1, GAIN_REGS[name], val)
+                sys.exit(f"{name} must be 0..254")
+            res = reg_op(sock, robot, 1, TUNE_REGS[name], val)
             bad = sorted(i for i, v in res.items() if v != val)
             print(f"wrote {name} = {val} to {len(res)} servos" + (f"  FAILED on ids {bad}" if bad else "  (all confirmed)"))
             if len(res) < NU:
                 print(f"  only {len(res)}/18 servos answered")
-    table = {n: reg_op(sock, robot, 0, r) for n, r in GAIN_REGS.items()}
+    table = {n: reg_op(sock, robot, 0, r) for n, r in TUNE_REGS.items()}
     ids = sorted(set().union(*[t.keys() for t in table.values()]))
     print("servo id :" + "".join(f"{i:>4}" for i in ids))
     for n, t in table.items():
-        print(f"{n} gain   :" + "".join(f"{t.get(i, -1):>4}" for i in ids))
+        print(f"{n:9s}:" + "".join(f"{t.get(i, -1):>4}" for i in ids))
 
 
 def step_test(args, pol, send, latest_state):
@@ -254,6 +273,9 @@ def parse_args():
     p.add_argument("--show-gains", action="store_true", help="print every servo's P/D/I position gains")
     p.add_argument("--set-p", type=int, default=None, help="write this P gain to all 18 servos (stored in the servo; factory ~32)")
     p.add_argument("--set-d", type=int, default=None, help="write this D gain to all 18 servos (stored in the servo)")
+    p.add_argument("--set-max-acc", type=int, default=None,
+                   help="write register 85 (max acceleration, factory 50 = caps every move) to all servos: 254 like LeRobot, 0 = profile off")
+    p.add_argument("--set-return-delay", type=int, default=None, help="write register 7 (reply delay, 2 us units) to all servos; 0 = fastest")
     p.add_argument("--resend", action="store_true", help="re-send unchanged joint targets every step (old behaviour; firmware now skips them)")
     p.add_argument("--servo-speed", type=int, default=None, help="servo speed for policy moves, steps/s (firmware default 3400; 0 = servo default)")
     p.add_argument("--servo-acc", type=int, default=None, help="servo acceleration for policy moves, 100 steps/s^2 (firmware default 254; 0 = servo default)")
@@ -329,7 +351,7 @@ def main():
             sock.sendto(struct.pack(SERVOCFG_FMT, b"CRC1", spd, acc, 1 if args.resend else 0), robot)
         print(f"servo motion set: speed {spd}, acc {acc}, {'re-send every step' if args.resend else 'send only changes'}")
 
-    if args.show_gains or args.set_p is not None or args.set_d is not None:
+    if args.show_gains or any(v is not None for v in (args.set_p, args.set_d, args.set_max_acc, args.set_return_delay)):
         gains(args, sock, robot)
         if not (args.step_test or args.check_imu or args.dry_run or args.stand):
             return

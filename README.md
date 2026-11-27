@@ -6,7 +6,7 @@ trained with reinforcement learning in MuJoCo.
 
 ![Simulation preview](docs/sim_preview.png)
 
-## Robot at a glance
+## Robot 
 
 | | |
 |---|---|
