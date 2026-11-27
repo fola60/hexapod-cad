@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 5 · What the environment does</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="eyebrow">Hexapod PPO · Lesson 5 · about 6 minutes</div>
+<h1>What the environment does</h1>
+<p class="lead">The environment turns one proposed action into a physical change, then reports what happened. In this project, that boundary is <a href="../../sim/hexapod_env.py"><code>HexapodEnv.step</code></a>.</p>
+
+<div class="card"><div class="flow"><span>18 action values</span><b>→</b><span>18 joint targets</span><b>→</b><span>physics</span><b>→</b><span>observation + reward + ending status</span></div></div>
+
+<h2>From action to motion</h2>
+<pre><code>a = np.clip(np.asarray(action, dtype=np.float64), -self.action_clip, self.action_clip)
+self.action_buf.append(a)
+applied = self.action_buf[0]
+d.ctrl[:] = np.clip(self.default_q + self.action_scale * applied, self.q_lo, self.q_hi)
+
+for _ in range(self.decimation):
+    mujoco.mj_step(m, d)</code></pre>
+<p>For the default <a href="../../sim/configs/crab.json">crab configuration</a>, <code>action_clip = 1</code> and <code>action_scale = 0.25</code>. An action component of <code>+1</code> requests a joint target <code>0.25</code> radians above that joint’s default angle, subject to its joint limits. It does <em>not</em> directly assign the joint’s actual position. The XML defines <a href="../../sim/crab.xml">position actuators</a>, which drive toward the target as physics runs. See the <a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#actuator-position">MuJoCo actuator reference</a>.</p>
+<p>The action buffer can delay which action reaches the actuators. With the default configuration, domain randomization is off and the delay is zero, so the current clipped action is applied. The policy interval is <code>0.02 s</code>; the XML physics interval is <code>0.002 s</code>. Thus each environment step calls <a href="https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html#mj-step"><code>mj_step</code></a> ten times while holding those targets.</p>
+
+<h2>From motion to feedback</h2>
+<p>After physics, <code>_update_state()</code> reads the robot’s new joint state, body motion, height, orientation, and contacts. <code>_rewards(a)</code> scores things such as command tracking, falls, collisions, and smoothness. Then <code>_obs()</code> builds the next 74-value observation: 63 actor values plus 11 privileged critic values.</p>
+<pre><code>return obs, float(reward), bool(fell), bool(truncated), info</code></pre>
+<p>This follows <a href="https://gymnasium.farama.org/main/api/env/">Gymnasium’s five-part step contract</a>. <code>fell</code> is termination: the robot hit a failure condition. <code>truncated</code> is the time limit: the episode reached its configured 20 seconds without a fall. <code>info</code> carries diagnostic reward components and tracking errors.</p>
+
+<div class="card"><strong>Predict:</strong> If one actor output is <code>+2</code>, the default joint angle is <code>0.4 rad</code>, and the joint limit does not interfere, what target goes into <code>d.ctrl</code> for that joint? What would be wrong with saying the joint instantly becomes that angle?
+<details><summary>Show answer</summary><p>The action is clipped to <code>+1</code>, so the target is <code>0.4 + 0.25 × 1 = 0.65 rad</code>. The position actuator aims for that target; the actual joint position evolves during the ten physics steps and may not reach it.</p></details></div>
+
+<p>Tell me your prediction before opening the answer if you want to test recall. Ask me about any syntax or physics detail as we go.</p>
+<nav><a href="../reference/environment-step.html">Quick reference: environment step</a> · <a href="0004-one-rollout-step.html">Previous lesson: rollout step</a> · <a href="https://gymnasium.farama.org/main/api/env/">Primary reading: Gymnasium Env API</a></nav>
+</body></html>

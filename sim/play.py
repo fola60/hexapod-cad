@@ -19,6 +19,7 @@ def parse_args():
     p.add_argument("--vx", type=float, default=0.2)
     p.add_argument("--vy", type=float, default=0.0)
     p.add_argument("--yaw", type=float, default=0.0)
+    p.add_argument("--height", type=float, default=None, help="body height in metres (policies trained with a height command)")
     p.add_argument("--config", default=None)
     p.add_argument("--randomize", action="store_true")
     p.add_argument("--no-noise", action="store_true")
@@ -44,7 +45,7 @@ def main():
     agent.eval()
     print(f"loaded {args.checkpoint} (iteration {ckpt['iteration']}, eval return {ckpt['eval_return']:.2f})")
 
-    env.set_command(args.vx, args.vy, args.yaw)
+    env.set_command(args.vx, args.vy, args.yaw, args.height)
     obs, _ = env.reset(seed=args.seed)
 
     with mujoco.viewer.launch_passive(env.model, env.data) as viewer:

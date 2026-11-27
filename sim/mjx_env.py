@@ -114,7 +114,12 @@ class MJXHexapodEnv:
 
         sc = self.cfg["obs"]["scales"]
         self.s_ang = sc["ang_vel"]
-        self.s_cmd = f32(sc["cmd"])
+        self.s_cmd = f32(cpu.s_cmd)                    # 4 entries when the config has a height command
+        self.has_height = cpu.has_height
+        self.nominal_height = float(cpu.nominal_height)
+        if self.has_height:
+            self.h_grid = f32(cpu.height_pose.heights)
+            self.h_table = f32(cpu.height_pose.table)  # (n_heights, nu)
         self.s_dvel = sc["dof_vel"]
         self.s_lin = sc["lin_vel"]
 
@@ -161,13 +166,28 @@ class MJXHexapodEnv:
             actuator_forcerange=self.nom_forcerange * p.force_scale[:, None],
         )
 
+    def _action_base(self, command):
+        if not self.has_height:
+            return self.default_q
+        return jax.vmap(lambda col: jnp.interp(command[3], self.h_grid, col), in_axes=1)(self.h_table)
+
+    def _cmd_obs(self, command):
+        c = command * self.s_cmd
+        if self.has_height:
+            c = c.at[3].set((command[3] - self.nominal_height) * self.s_cmd[3])
+        return c
+
     def _sample_command(self, key, step_count):
         cc = self.cfg["commands"]
-        k = jax.random.split(key, 5)
+        k = jax.random.split(key, 7)
         c = jnp.stack([self._uniform(k[0], cc["vx"]), self._uniform(k[1], cc["vy"]), self._uniform(k[2], cc["yaw"])])
         c = jnp.where(jax.random.uniform(k[3]) < cc["zero_prob"], 0.0, c)
         small = jnp.linalg.norm(c[:2]) < cc["min_xy"]
         c = c.at[:2].set(jnp.where(small, 0.0, c[:2]))
+        if self.has_height:
+            h = jnp.where(jax.random.uniform(k[5]) < cc.get("height_nominal_prob", 0.3),
+                          self.nominal_height, self._uniform(k[6], cc["height"]))
+            c = jnp.concatenate([c, h[None]])
         at = step_count + jnp.round(self._uniform(k[4], cc["resample_s"]) / self.dt).astype(jnp.int32)
         return c, at
 
@@ -220,7 +240,7 @@ class MJXHexapodEnv:
         obs = jnp.concatenate([
             ang * self.s_ang,
             grav,
-            command * self.s_cmd,
+            self._cmd_obs(command),
             dpos,
             dvel * self.s_dvel,
             last_action,
@@ -301,6 +321,8 @@ class MJXHexapodEnv:
             "collision": meas["n_collisions"],
             "foot_slip": meas["foot_slip"],
             "dof_pos_limits": jnp.sum(jnp.clip(self.soft_lo - q, 0.0, None) + jnp.clip(q - self.soft_hi, 0.0, None)),
+            "tracking_height": (jnp.exp(-(meas["height"] - cmd[3]) ** 2 / rc.get("tracking_sigma_height", 0.0004))
+                                if self.has_height else jnp.float32(0.0)),
         }
         terms = jnp.stack([raw[k] for k in REWARD_TERMS]) * self.weights * self.dt
         return terms, jnp.sqrt(lin_err2), jnp.abs(yaw_err), air_time, contact
@@ -313,7 +335,7 @@ class MJXHexapodEnv:
         a = jnp.clip(action.astype(jnp.float32), -clip, clip)
         buf = jnp.concatenate([a[None], s.action_buf[:-1]], axis=0)
         applied = buf[p.delay]
-        ctrl = jnp.clip(self.default_q + self.cfg["control"]["action_scale"] * applied, self.q_lo, self.q_hi)
+        ctrl = jnp.clip(self._action_base(s.command) + self.cfg["control"]["action_scale"] * applied, self.q_lo, self.q_hi)
         d = s.data.replace(ctrl=ctrl)
 
         push_at = s.push_at

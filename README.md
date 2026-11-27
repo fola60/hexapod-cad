@@ -25,11 +25,25 @@ trained with reinforcement learning in MuJoCo.
 
 | Folder | Contents |
 |---|---|
-| `cad/` | Fusion 360 archives (`.f3z`), which include linked part files |
+| `cad/` | Fusion 360 designs (`.f3d`), organized into body, leg and assembly folders |
 | `step/` | STEP exports, for opening in any CAD program |
 | `stl/` | Printable parts |
 | `sim/` | MuJoCo model and the script that generates it |
 | `docs/` | Notes and images |
+
+## CAD files
+
+Open `cad/assemblies/Robot_Presentation_Assembly.f3d` for the complete assembled
+robot. A matching export is available at
+`step/assemblies/Robot_Presentation_Assembly.step` for other CAD programs.
+
+The custom part designs are in `cad/body/` and `cad/leg/`, with matching STEP
+exports under `step/body/` and `step/leg/`:
+
+- Body: base plate, middle plate and top plate, including their modeled mounts,
+  clamps, lid and handle.
+- Leg: hip bracket, thigh, femur, calf and foot.
+
 
 ## Simulation
 
@@ -37,26 +51,14 @@ trained with reinforcement learning in MuJoCo.
 top of the script, in the same spirit as Fusion's user parameters. Change a
 number, then rebuild:
 
+## Training
+Traing configuration and files are based on https://github.com/vwxyzjn/cleanrl PPO implementation.
+
 ```sh
 pip install mujoco
 python sim/gen_crab.py
 python -m mujoco.viewer --mjcf sim/crab.xml
 ```
 
-The model uses simple shapes (boxes, capsules, spheres) rather than meshes, so
-it trains fast. Values still to confirm on the real robot: the hip-to-femur
-offset (`COXA_LEN`), the masses, the servo position gain and foot friction.
 
-## Status
 
-- [x] Leg design (hip bracket, thigh, femur, calf, foot)
-- [x] Leg spacing and clearance tests
-- [x] Bottom body plate with servo pockets
-- [x] MuJoCo model
-- [ ] Top plate, standoffs and electronics mounts
-- [ ] Wiring harness
-- [ ] First printed leg and servo tests
-- [ ] RL training
-
-The servo model used in the assemblies came from a third party and is not
-included here.

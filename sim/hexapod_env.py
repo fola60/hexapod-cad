@@ -6,6 +6,8 @@ import gymnasium as gym
 import mujoco
 import numpy as np
 
+from height_pose import HeightPose, nominal_height
+
 REWARD_TERMS = (
     "tracking_lin_vel",
     "tracking_ang_vel",
@@ -19,6 +21,7 @@ REWARD_TERMS = (
     "collision",
     "foot_slip",
     "dof_pos_limits",
+    "tracking_height",
 )
 INFO_KEYS = tuple(f"rew_{k}" for k in REWARD_TERMS) + ("rew_termination", "lin_vel_error", "yaw_error")
 
@@ -120,12 +123,20 @@ class HexapodEnv(gym.Env):
         g = np.asarray(m.opt.gravity, dtype=np.float64)
         self.gravity_dir = g / np.linalg.norm(g)
 
+        # optional body height command: commands.height = [lo, hi] metres (4th command)
+        self.nominal_height = nominal_height(m, self.key_id, rc["base_body"], rc["floor_geom"])
+        self.has_height = "height" in cfg["commands"]
+        self.cmd_dim = 4 if self.has_height else 3
+        self.height_pose = HeightPose(m, jids, self.default_q, self.nominal_height) if self.has_height else None
+
         sc = cfg["obs"]["scales"]
         self.s_ang = sc["ang_vel"]
         self.s_cmd = np.asarray(sc["cmd"], dtype=np.float64)
+        if self.has_height and len(self.s_cmd) < 4:
+            self.s_cmd = np.append(self.s_cmd, 10.0)          # 1 cm -> 0.1
         self.s_dvel = sc["dof_vel"]
         self.s_lin = sc["lin_vel"]
-        self.actor_obs_dim = 9 + 3 * self.nu
+        self.actor_obs_dim = 6 + self.cmd_dim + 3 * self.nu
         self.priv_obs_dim = 3 + 1 + self.n_feet + 1
         self.obs_dim = self.actor_obs_dim + self.priv_obs_dim
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, (self.obs_dim,), np.float32)
@@ -133,7 +144,7 @@ class HexapodEnv(gym.Env):
 
         self.weights = {k: float(cfg["rewards"]["weights"].get(k, 0.0)) for k in REWARD_TERMS}
         self.fixed_command = None
-        self.command = np.zeros(3)
+        self.command = self._full_command(0.0, 0.0, 0.0)
         self._renderer = None
 
         mujoco.mj_resetDataKeyframe(m, self.data, self.key_id)
@@ -141,9 +152,28 @@ class HexapodEnv(gym.Env):
         self.floor_z = float(self.data.geom_xpos[self.floor_id][2])
         self._clear_buffers(0)
 
-    def set_command(self, vx, vy, yaw):
-        self.fixed_command = np.array([vx, vy, yaw], dtype=np.float64)
+    def _full_command(self, vx, vy, yaw, height=None):
+        c = [vx, vy, yaw]
+        if self.has_height:
+            c.append(self.nominal_height if height is None else height)
+        return np.array(c, dtype=np.float64)
+
+    def set_command(self, vx, vy, yaw, height=None):
+        """height in metres (body height); ignored if the config has no height command."""
+        self.fixed_command = self._full_command(vx, vy, yaw, height)
         self.command = self.fixed_command.copy()
+
+    def action_base(self):
+        """Pose the actions are offsets from: the stand pose for the commanded height (or the default pose)."""
+        if self.has_height:
+            return self.height_pose.pose(self.command[3])
+        return self.default_q
+
+    def _cmd_obs(self):
+        c = self.command * self.s_cmd
+        if self.has_height:
+            c[3] = (self.command[3] - self.nominal_height) * self.s_cmd[3]
+        return c
 
     def clear_command(self):
         self.fixed_command = None
@@ -169,6 +199,9 @@ class HexapodEnv(gym.Env):
                 c[:] = 0.0
             if np.linalg.norm(c[:2]) < cc["min_xy"]:
                 c[:2] = 0.0
+            if self.has_height:
+                h = self.nominal_height if rng.random() < cc.get("height_nominal_prob", 0.3) else rng.uniform(*cc["height"])
+                c = np.append(c, h)
             self.command = c
         self.next_resample = self.step_count + int(round(rng.uniform(*cc["resample_s"]) / self.dt))
 
@@ -278,7 +311,7 @@ class HexapodEnv(gym.Env):
         actor = np.concatenate([
             ang * self.s_ang,
             grav,
-            self.command * self.s_cmd,
+            self._cmd_obs(),
             dpos,
             dvel * self.s_dvel,
             self.last_action,
@@ -323,6 +356,8 @@ class HexapodEnv(gym.Env):
             "collision": float(self.n_collisions),
             "foot_slip": float(np.sum(self._foot_speed_xy2())),
             "dof_pos_limits": float(np.sum(np.clip(self.soft_lo - q, 0.0, None) + np.clip(q - self.soft_hi, 0.0, None))),
+            "tracking_height": (np.exp(-(self.base_height - cmd[3]) ** 2 / rc.get("tracking_sigma_height", 0.0004))
+                                if self.has_height else 0.0),
         }
         terms = {k: float(raw[k]) * self.weights[k] * self.dt for k in REWARD_TERMS}
         return terms, np.sqrt(lin_err2), abs(yaw_err)
@@ -332,7 +367,7 @@ class HexapodEnv(gym.Env):
         a = np.clip(np.asarray(action, dtype=np.float64), -self.action_clip, self.action_clip)
         self.action_buf.append(a)
         applied = self.action_buf[0]
-        d.ctrl[:] = np.clip(self.default_q + self.action_scale * applied, self.q_lo, self.q_hi)
+        d.ctrl[:] = np.clip(self.action_base() + self.action_scale * applied, self.q_lo, self.q_hi)
 
         if self.randomize and self.step_count >= self.next_push:
             v = self.cfg["domain_rand"]["push_vel_xy"]

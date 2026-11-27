@@ -1,0 +1,1748 @@
+it 1/32552 step 1536 sps 2367 ret100 nan len100 nan lin_err 0.304 yaw_err 0.728 std 1.003 lr 6.67e-04 kl 0.0574
+it 10/32552 step 15360 sps 3005 ret100 nan len100 nan lin_err 0.336 yaw_err 0.774 std 1.008 lr 1.98e-04 kl 0.0170
+it 20/32552 step 30720 sps 3247 ret100 nan len100 nan lin_err 0.275 yaw_err 0.775 std 1.008 lr 1.98e-04 kl 0.0181
+it 30/32552 step 46080 sps 3316 ret100 3.34 len100 1000 lin_err 0.273 yaw_err 0.785 std 1.007 lr 1.32e-04 kl 0.0163
+it 40/32552 step 61440 sps 3332 ret100 3.34 len100 1000 lin_err 0.276 yaw_err 0.767 std 1.008 lr 1.32e-04 kl 0.0130
+it 50/32552 step 76800 sps 3495 ret100 3.80 len100 1000 lin_err 0.291 yaw_err 0.787 std 1.008 lr 1.32e-04 kl 0.0149
+eval it 50: return 18.32 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.491
+it 60/32552 step 92160 sps 3255 ret100 3.80 len100 1000 lin_err 0.281 yaw_err 0.769 std 1.007 lr 1.32e-04 kl 0.0105
+it 70/32552 step 107520 sps 3267 ret100 4.54 len100 1000 lin_err 0.281 yaw_err 0.727 std 1.006 lr 1.32e-04 kl 0.0109
+it 80/32552 step 122880 sps 3373 ret100 4.54 len100 1000 lin_err 0.322 yaw_err 0.697 std 1.005 lr 1.32e-04 kl 0.0142
+it 90/32552 step 138240 sps 3460 ret100 6.11 len100 1000 lin_err 0.278 yaw_err 0.725 std 1.003 lr 1.32e-04 kl 0.0072
+it 100/32552 step 153600 sps 3528 ret100 6.11 len100 1000 lin_err 0.248 yaw_err 0.649 std 1.003 lr 1.32e-04 kl 0.0111
+eval it 100: return 18.21 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 110/32552 step 168960 sps 3446 ret100 8.62 len100 1000 lin_err 0.268 yaw_err 0.577 std 1.001 lr 1.32e-04 kl 0.0083
+it 120/32552 step 184320 sps 3502 ret100 8.62 len100 1000 lin_err 0.281 yaw_err 0.542 std 1.001 lr 1.32e-04 kl 0.0198
+it 130/32552 step 199680 sps 3523 ret100 11.52 len100 1000 lin_err 0.277 yaw_err 0.564 std 1.001 lr 1.32e-04 kl 0.0071
+it 140/32552 step 215040 sps 3559 ret100 11.52 len100 1000 lin_err 0.260 yaw_err 0.518 std 1.003 lr 1.98e-04 kl 0.0047
+it 150/32552 step 230400 sps 3601 ret100 13.97 len100 1000 lin_err 0.221 yaw_err 0.533 std 1.003 lr 1.98e-04 kl 0.0106
+eval it 150: return 18.21 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 160/32552 step 245760 sps 3470 ret100 13.97 len100 1000 lin_err 0.288 yaw_err 0.594 std 1.004 lr 1.98e-04 kl 0.0064
+it 170/32552 step 261120 sps 3414 ret100 15.45 len100 1000 lin_err 0.248 yaw_err 0.513 std 1.006 lr 1.98e-04 kl 0.0124
+it 180/32552 step 276480 sps 2963 ret100 15.45 len100 1000 lin_err 0.239 yaw_err 0.534 std 1.008 lr 1.98e-04 kl 0.0094
+it 190/32552 step 291840 sps 2834 ret100 16.11 len100 1000 lin_err 0.235 yaw_err 0.447 std 1.009 lr 1.98e-04 kl 0.0077
+it 200/32552 step 307200 sps 2873 ret100 16.11 len100 1000 lin_err 0.295 yaw_err 0.618 std 1.009 lr 1.98e-04 kl 0.0135
+eval it 200: return 18.20 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 210/32552 step 322560 sps 2814 ret100 16.31 len100 1000 lin_err 0.254 yaw_err 0.559 std 1.011 lr 1.98e-04 kl 0.0131
+it 220/32552 step 337920 sps 2793 ret100 16.31 len100 1000 lin_err 0.297 yaw_err 0.474 std 1.013 lr 1.98e-04 kl 0.0092
+it 230/32552 step 353280 sps 834 ret100 16.39 len100 1000 lin_err 0.270 yaw_err 0.568 std 1.017 lr 1.98e-04 kl 0.0076
+it 240/32552 step 368640 sps 862 ret100 16.39 len100 1000 lin_err 0.248 yaw_err 0.520 std 1.021 lr 1.98e-04 kl 0.0062
+it 250/32552 step 384000 sps 890 ret100 16.67 len100 1000 lin_err 0.215 yaw_err 0.414 std 1.022 lr 1.98e-04 kl 0.0121
+eval it 250: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 260/32552 step 399360 sps 913 ret100 16.67 len100 1000 lin_err 0.247 yaw_err 0.489 std 1.023 lr 1.98e-04 kl 0.0147
+it 270/32552 step 414720 sps 941 ret100 16.67 len100 1000 lin_err 0.282 yaw_err 0.469 std 1.027 lr 1.98e-04 kl 0.0102
+it 280/32552 step 430080 sps 968 ret100 17.22 len100 1000 lin_err 0.250 yaw_err 0.490 std 1.028 lr 1.98e-04 kl 0.0111
+it 290/32552 step 445440 sps 994 ret100 17.22 len100 1000 lin_err 0.266 yaw_err 0.581 std 1.034 lr 1.98e-04 kl 0.0071
+it 300/32552 step 460800 sps 1020 ret100 17.50 len100 1000 lin_err 0.263 yaw_err 0.475 std 1.037 lr 1.98e-04 kl 0.0095
+eval it 300: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 310/32552 step 476160 sps 1041 ret100 17.50 len100 1000 lin_err 0.209 yaw_err 0.495 std 1.038 lr 1.98e-04 kl 0.0143
+it 320/32552 step 491520 sps 1065 ret100 17.51 len100 1000 lin_err 0.251 yaw_err 0.522 std 1.039 lr 1.98e-04 kl 0.0097
+it 330/32552 step 506880 sps 1090 ret100 17.51 len100 1000 lin_err 0.265 yaw_err 0.495 std 1.043 lr 1.98e-04 kl 0.0132
+it 340/32552 step 522240 sps 1114 ret100 17.51 len100 1000 lin_err 0.242 yaw_err 0.495 std 1.045 lr 1.32e-04 kl 0.0093
+it 350/32552 step 537600 sps 747 ret100 17.51 len100 1000 lin_err 0.248 yaw_err 0.530 std 1.048 lr 1.32e-04 kl 0.0191
+eval it 350: return 18.24 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 360/32552 step 552960 sps 762 ret100 17.61 len100 1000 lin_err 0.304 yaw_err 0.436 std 1.049 lr 1.32e-04 kl 0.0137
+it 370/32552 step 568320 sps 779 ret100 17.61 len100 1000 lin_err 0.251 yaw_err 0.429 std 1.052 lr 1.32e-04 kl 0.0104
+it 380/32552 step 583680 sps 795 ret100 17.38 len100 1000 lin_err 0.276 yaw_err 0.511 std 1.053 lr 1.32e-04 kl 0.0080
+it 390/32552 step 599040 sps 812 ret100 17.38 len100 1000 lin_err 0.241 yaw_err 0.439 std 1.056 lr 8.78e-05 kl 0.0080
+it 400/32552 step 614400 sps 827 ret100 17.54 len100 1000 lin_err 0.200 yaw_err 0.408 std 1.056 lr 5.85e-05 kl 0.0078
+eval it 400: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 410/32552 step 629760 sps 840 ret100 17.54 len100 1000 lin_err 0.253 yaw_err 0.451 std 1.057 lr 3.90e-05 kl 0.0173
+it 420/32552 step 645120 sps 855 ret100 17.80 len100 1000 lin_err 0.228 yaw_err 0.488 std 1.057 lr 3.90e-05 kl 0.0076
+it 430/32552 step 660480 sps 869 ret100 17.80 len100 1000 lin_err 0.217 yaw_err 0.461 std 1.058 lr 3.90e-05 kl 0.0104
+it 440/32552 step 675840 sps 884 ret100 18.67 len100 1000 lin_err 0.244 yaw_err 0.533 std 1.058 lr 3.90e-05 kl 0.0075
+it 450/32552 step 691200 sps 898 ret100 18.67 len100 1000 lin_err 0.271 yaw_err 0.444 std 1.059 lr 2.60e-05 kl 0.0057
+eval it 450: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 460/32552 step 706560 sps 910 ret100 18.65 len100 1000 lin_err 0.247 yaw_err 0.414 std 1.060 lr 2.60e-05 kl 0.0125
+it 470/32552 step 721920 sps 924 ret100 18.65 len100 1000 lin_err 0.213 yaw_err 0.399 std 1.060 lr 2.60e-05 kl 0.0112
+it 480/32552 step 737280 sps 938 ret100 19.39 len100 1000 lin_err 0.219 yaw_err 0.439 std 1.061 lr 2.60e-05 kl 0.0071
+it 490/32552 step 752640 sps 952 ret100 19.39 len100 1000 lin_err 0.232 yaw_err 0.345 std 1.061 lr 2.60e-05 kl 0.0130
+it 500/32552 step 768000 sps 966 ret100 19.37 len100 1000 lin_err 0.246 yaw_err 0.486 std 1.062 lr 2.60e-05 kl 0.0111
+eval it 500: return 18.24 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 510/32552 step 783360 sps 977 ret100 19.37 len100 1000 lin_err 0.241 yaw_err 0.378 std 1.062 lr 2.60e-05 kl 0.0155
+it 520/32552 step 798720 sps 989 ret100 19.37 len100 1000 lin_err 0.262 yaw_err 0.487 std 1.063 lr 2.60e-05 kl 0.0078
+it 530/32552 step 814080 sps 1002 ret100 19.44 len100 1000 lin_err 0.220 yaw_err 0.436 std 1.063 lr 2.60e-05 kl 0.0121
+it 540/32552 step 829440 sps 1015 ret100 19.44 len100 1000 lin_err 0.256 yaw_err 0.385 std 1.064 lr 2.60e-05 kl 0.0112
+it 550/32552 step 844800 sps 1028 ret100 19.20 len100 1000 lin_err 0.236 yaw_err 0.504 std 1.064 lr 2.60e-05 kl 0.0091
+eval it 550: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 560/32552 step 860160 sps 1038 ret100 19.20 len100 1000 lin_err 0.266 yaw_err 0.490 std 1.065 lr 2.60e-05 kl 0.0113
+it 570/32552 step 875520 sps 1051 ret100 18.56 len100 1000 lin_err 0.240 yaw_err 0.493 std 1.066 lr 2.60e-05 kl 0.0100
+it 580/32552 step 890880 sps 1063 ret100 18.56 len100 1000 lin_err 0.247 yaw_err 0.502 std 1.066 lr 2.60e-05 kl 0.0102
+it 590/32552 step 906240 sps 1075 ret100 18.52 len100 1000 lin_err 0.232 yaw_err 0.488 std 1.066 lr 2.60e-05 kl 0.0106
+it 600/32552 step 921600 sps 1087 ret100 18.52 len100 1000 lin_err 0.243 yaw_err 0.438 std 1.066 lr 2.60e-05 kl 0.0134
+eval it 600: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 610/32552 step 936960 sps 1096 ret100 18.80 len100 1000 lin_err 0.239 yaw_err 0.413 std 1.067 lr 2.60e-05 kl 0.0086
+it 620/32552 step 952320 sps 1108 ret100 18.80 len100 1000 lin_err 0.246 yaw_err 0.524 std 1.067 lr 2.60e-05 kl 0.0138
+it 630/32552 step 967680 sps 1120 ret100 18.89 len100 1000 lin_err 0.277 yaw_err 0.452 std 1.068 lr 2.60e-05 kl 0.0112
+it 640/32552 step 983040 sps 1131 ret100 18.89 len100 1000 lin_err 0.227 yaw_err 0.498 std 1.068 lr 2.60e-05 kl 0.0083
+it 650/32552 step 998400 sps 1142 ret100 18.70 len100 1000 lin_err 0.255 yaw_err 0.402 std 1.069 lr 3.90e-05 kl 0.0139
+eval it 650: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 660/32552 step 1013760 sps 1150 ret100 18.70 len100 1000 lin_err 0.194 yaw_err 0.470 std 1.070 lr 2.60e-05 kl 0.0129
+it 670/32552 step 1029120 sps 1161 ret100 19.02 len100 1000 lin_err 0.261 yaw_err 0.539 std 1.071 lr 2.60e-05 kl 0.0083
+it 680/32552 step 1044480 sps 1172 ret100 19.02 len100 1000 lin_err 0.237 yaw_err 0.439 std 1.071 lr 2.60e-05 kl 0.0085
+it 690/32552 step 1059840 sps 1183 ret100 19.15 len100 1000 lin_err 0.256 yaw_err 0.409 std 1.071 lr 2.60e-05 kl 0.0099
+it 700/32552 step 1075200 sps 1194 ret100 19.15 len100 1000 lin_err 0.236 yaw_err 0.455 std 1.072 lr 2.60e-05 kl 0.0070
+eval it 700: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 710/32552 step 1090560 sps 1202 ret100 19.26 len100 1000 lin_err 0.244 yaw_err 0.442 std 1.072 lr 2.60e-05 kl 0.0085
+it 720/32552 step 1105920 sps 1212 ret100 19.26 len100 1000 lin_err 0.261 yaw_err 0.404 std 1.073 lr 3.90e-05 kl 0.0070
+it 730/32552 step 1121280 sps 1222 ret100 19.20 len100 1000 lin_err 0.228 yaw_err 0.469 std 1.074 lr 3.90e-05 kl 0.0092
+it 740/32552 step 1136640 sps 1232 ret100 19.20 len100 1000 lin_err 0.232 yaw_err 0.473 std 1.075 lr 3.90e-05 kl 0.0154
+it 750/32552 step 1152000 sps 1242 ret100 19.33 len100 1000 lin_err 0.263 yaw_err 0.518 std 1.075 lr 3.90e-05 kl 0.0129
+eval it 750: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 760/32552 step 1167360 sps 1250 ret100 19.33 len100 1000 lin_err 0.254 yaw_err 0.462 std 1.075 lr 3.90e-05 kl 0.0164
+it 770/32552 step 1182720 sps 1260 ret100 19.33 len100 1000 lin_err 0.287 yaw_err 0.496 std 1.077 lr 3.90e-05 kl 0.0112
+it 780/32552 step 1198080 sps 1269 ret100 19.13 len100 1000 lin_err 0.274 yaw_err 0.466 std 1.077 lr 3.90e-05 kl 0.0096
+it 790/32552 step 1213440 sps 1279 ret100 19.13 len100 1000 lin_err 0.258 yaw_err 0.516 std 1.078 lr 3.90e-05 kl 0.0104
+it 800/32552 step 1228800 sps 1289 ret100 18.92 len100 1000 lin_err 0.218 yaw_err 0.444 std 1.078 lr 3.90e-05 kl 0.0128
+eval it 800: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 810/32552 step 1244160 sps 1296 ret100 18.92 len100 1000 lin_err 0.243 yaw_err 0.448 std 1.079 lr 3.90e-05 kl 0.0058
+it 820/32552 step 1259520 sps 1305 ret100 19.16 len100 1000 lin_err 0.224 yaw_err 0.462 std 1.080 lr 3.90e-05 kl 0.0060
+it 830/32552 step 1274880 sps 1314 ret100 19.16 len100 1000 lin_err 0.205 yaw_err 0.391 std 1.081 lr 3.90e-05 kl 0.0116
+it 840/32552 step 1290240 sps 1324 ret100 19.43 len100 1000 lin_err 0.219 yaw_err 0.303 std 1.081 lr 3.90e-05 kl 0.0086
+it 850/32552 step 1305600 sps 1333 ret100 19.43 len100 1000 lin_err 0.237 yaw_err 0.395 std 1.082 lr 3.90e-05 kl 0.0169
+eval it 850: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 860/32552 step 1320960 sps 1339 ret100 20.27 len100 1000 lin_err 0.246 yaw_err 0.462 std 1.082 lr 3.90e-05 kl 0.0156
+it 870/32552 step 1336320 sps 1348 ret100 20.27 len100 1000 lin_err 0.249 yaw_err 0.469 std 1.083 lr 3.90e-05 kl 0.0135
+it 880/32552 step 1351680 sps 1357 ret100 20.20 len100 1000 lin_err 0.232 yaw_err 0.416 std 1.084 lr 3.90e-05 kl 0.0073
+it 890/32552 step 1367040 sps 1365 ret100 20.20 len100 1000 lin_err 0.245 yaw_err 0.495 std 1.085 lr 3.90e-05 kl 0.0102
+it 900/32552 step 1382400 sps 1374 ret100 20.03 len100 1000 lin_err 0.203 yaw_err 0.404 std 1.086 lr 2.60e-05 kl 0.0112
+eval it 900: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 910/32552 step 1397760 sps 1380 ret100 20.03 len100 1000 lin_err 0.228 yaw_err 0.445 std 1.086 lr 2.60e-05 kl 0.0095
+it 920/32552 step 1413120 sps 1389 ret100 19.86 len100 1000 lin_err 0.227 yaw_err 0.447 std 1.087 lr 2.60e-05 kl 0.0113
+it 930/32552 step 1428480 sps 1397 ret100 19.86 len100 1000 lin_err 0.240 yaw_err 0.475 std 1.088 lr 2.60e-05 kl 0.0059
+it 940/32552 step 1443840 sps 1405 ret100 20.14 len100 1000 lin_err 0.283 yaw_err 0.483 std 1.088 lr 2.60e-05 kl 0.0051
+it 950/32552 step 1459200 sps 1414 ret100 20.14 len100 1000 lin_err 0.230 yaw_err 0.518 std 1.088 lr 2.60e-05 kl 0.0150
+eval it 950: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 960/32552 step 1474560 sps 1419 ret100 19.83 len100 1000 lin_err 0.260 yaw_err 0.478 std 1.089 lr 2.60e-05 kl 0.0059
+it 970/32552 step 1489920 sps 1428 ret100 19.83 len100 1000 lin_err 0.202 yaw_err 0.490 std 1.089 lr 2.60e-05 kl 0.0109
+it 980/32552 step 1505280 sps 1437 ret100 19.66 len100 1000 lin_err 0.232 yaw_err 0.491 std 1.090 lr 2.60e-05 kl 0.0059
+it 990/32552 step 1520640 sps 1447 ret100 19.66 len100 1000 lin_err 0.243 yaw_err 0.448 std 1.090 lr 2.60e-05 kl 0.0094
+it 1000/32552 step 1536000 sps 1456 ret100 19.48 len100 1000 lin_err 0.216 yaw_err 0.507 std 1.091 lr 2.60e-05 kl 0.0083
+eval it 1000: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1010/32552 step 1551360 sps 1462 ret100 19.48 len100 1000 lin_err 0.255 yaw_err 0.549 std 1.092 lr 2.60e-05 kl 0.0201
+it 1020/32552 step 1566720 sps 1471 ret100 19.48 len100 1000 lin_err 0.302 yaw_err 0.476 std 1.092 lr 2.60e-05 kl 0.0125
+it 1030/32552 step 1582080 sps 1479 ret100 19.82 len100 1000 lin_err 0.269 yaw_err 0.336 std 1.093 lr 2.60e-05 kl 0.0127
+it 1040/32552 step 1597440 sps 1488 ret100 19.82 len100 1000 lin_err 0.222 yaw_err 0.366 std 1.093 lr 2.60e-05 kl 0.0061
+it 1050/32552 step 1612800 sps 1495 ret100 19.94 len100 1000 lin_err 0.254 yaw_err 0.473 std 1.094 lr 2.60e-05 kl 0.0117
+eval it 1050: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1060/32552 step 1628160 sps 1500 ret100 19.94 len100 1000 lin_err 0.237 yaw_err 0.370 std 1.094 lr 2.60e-05 kl 0.0076
+it 1070/32552 step 1643520 sps 1508 ret100 20.03 len100 1000 lin_err 0.213 yaw_err 0.418 std 1.095 lr 2.60e-05 kl 0.0124
+it 1080/32552 step 1658880 sps 1516 ret100 20.03 len100 1000 lin_err 0.207 yaw_err 0.353 std 1.096 lr 2.60e-05 kl 0.0097
+it 1090/32552 step 1674240 sps 1522 ret100 20.57 len100 1000 lin_err 0.248 yaw_err 0.441 std 1.096 lr 2.60e-05 kl 0.0100
+it 1100/32552 step 1689600 sps 1530 ret100 20.57 len100 1000 lin_err 0.193 yaw_err 0.437 std 1.097 lr 2.60e-05 kl 0.0108
+eval it 1100: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1110/32552 step 1704960 sps 1536 ret100 20.61 len100 1000 lin_err 0.241 yaw_err 0.428 std 1.098 lr 2.60e-05 kl 0.0089
+it 1120/32552 step 1720320 sps 1544 ret100 20.61 len100 1000 lin_err 0.210 yaw_err 0.409 std 1.098 lr 2.60e-05 kl 0.0124
+it 1130/32552 step 1735680 sps 1552 ret100 20.55 len100 1000 lin_err 0.249 yaw_err 0.389 std 1.099 lr 2.60e-05 kl 0.0090
+it 1140/32552 step 1751040 sps 1560 ret100 20.55 len100 1000 lin_err 0.237 yaw_err 0.342 std 1.099 lr 2.60e-05 kl 0.0106
+it 1150/32552 step 1766400 sps 1568 ret100 20.43 len100 1000 lin_err 0.205 yaw_err 0.408 std 1.099 lr 2.60e-05 kl 0.0120
+eval it 1150: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1160/32552 step 1781760 sps 1574 ret100 20.43 len100 1000 lin_err 0.257 yaw_err 0.440 std 1.100 lr 2.60e-05 kl 0.0146
+it 1170/32552 step 1797120 sps 1583 ret100 20.12 len100 1000 lin_err 0.252 yaw_err 0.392 std 1.101 lr 2.60e-05 kl 0.0106
+it 1180/32552 step 1812480 sps 1591 ret100 20.12 len100 1000 lin_err 0.248 yaw_err 0.438 std 1.101 lr 1.73e-05 kl 0.0094
+it 1190/32552 step 1827840 sps 1600 ret100 19.90 len100 1000 lin_err 0.174 yaw_err 0.366 std 1.102 lr 1.73e-05 kl 0.0085
+it 1200/32552 step 1843200 sps 1608 ret100 19.90 len100 1000 lin_err 0.250 yaw_err 0.568 std 1.102 lr 2.60e-05 kl 0.0149
+eval it 1200: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1210/32552 step 1858560 sps 1614 ret100 19.84 len100 1000 lin_err 0.272 yaw_err 0.385 std 1.103 lr 2.60e-05 kl 0.0066
+it 1220/32552 step 1873920 sps 1623 ret100 19.84 len100 1000 lin_err 0.269 yaw_err 0.421 std 1.103 lr 2.60e-05 kl 0.0117
+it 1230/32552 step 1889280 sps 1631 ret100 19.94 len100 1000 lin_err 0.258 yaw_err 0.399 std 1.104 lr 2.60e-05 kl 0.0109
+it 1240/32552 step 1904640 sps 1639 ret100 19.94 len100 1000 lin_err 0.216 yaw_err 0.449 std 1.105 lr 2.60e-05 kl 0.0082
+it 1250/32552 step 1920000 sps 1647 ret100 20.23 len100 1000 lin_err 0.218 yaw_err 0.440 std 1.106 lr 2.60e-05 kl 0.0149
+eval it 1250: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1260/32552 step 1935360 sps 1653 ret100 20.23 len100 1000 lin_err 0.235 yaw_err 0.405 std 1.107 lr 2.60e-05 kl 0.0158
+it 1270/32552 step 1950720 sps 1661 ret100 20.23 len100 1000 lin_err 0.245 yaw_err 0.472 std 1.107 lr 2.60e-05 kl 0.0127
+it 1280/32552 step 1966080 sps 1669 ret100 20.15 len100 1000 lin_err 0.233 yaw_err 0.436 std 1.107 lr 2.60e-05 kl 0.0106
+it 1290/32552 step 1981440 sps 1677 ret100 20.15 len100 1000 lin_err 0.267 yaw_err 0.426 std 1.108 lr 2.60e-05 kl 0.0104
+it 1300/32552 step 1996800 sps 1686 ret100 20.03 len100 1000 lin_err 0.254 yaw_err 0.465 std 1.109 lr 2.60e-05 kl 0.0080
+eval it 1300: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1310/32552 step 2012160 sps 1691 ret100 20.03 len100 1000 lin_err 0.248 yaw_err 0.428 std 1.109 lr 2.60e-05 kl 0.0114
+it 1320/32552 step 2027520 sps 1699 ret100 19.89 len100 1000 lin_err 0.256 yaw_err 0.518 std 1.110 lr 2.60e-05 kl 0.0139
+it 1330/32552 step 2042880 sps 1706 ret100 19.89 len100 1000 lin_err 0.324 yaw_err 0.416 std 1.111 lr 2.60e-05 kl 0.0140
+it 1340/32552 step 2058240 sps 1714 ret100 19.47 len100 1000 lin_err 0.246 yaw_err 0.445 std 1.111 lr 2.60e-05 kl 0.0120
+it 1350/32552 step 2073600 sps 1722 ret100 19.47 len100 1000 lin_err 0.268 yaw_err 0.367 std 1.112 lr 2.60e-05 kl 0.0092
+eval it 1350: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1360/32552 step 2088960 sps 1727 ret100 19.55 len100 1000 lin_err 0.218 yaw_err 0.499 std 1.112 lr 1.73e-05 kl 0.0076
+it 1370/32552 step 2104320 sps 1735 ret100 19.55 len100 1000 lin_err 0.226 yaw_err 0.455 std 1.113 lr 1.16e-05 kl 0.0109
+it 1380/32552 step 2119680 sps 1743 ret100 19.44 len100 1000 lin_err 0.230 yaw_err 0.400 std 1.113 lr 1.73e-05 kl 0.0077
+it 1390/32552 step 2135040 sps 1750 ret100 19.44 len100 1000 lin_err 0.194 yaw_err 0.397 std 1.113 lr 1.73e-05 kl 0.0110
+it 1400/32552 step 2150400 sps 1758 ret100 20.25 len100 1000 lin_err 0.248 yaw_err 0.426 std 1.114 lr 2.60e-05 kl 0.0041
+eval it 1400: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1410/32552 step 2165760 sps 1762 ret100 20.25 len100 1000 lin_err 0.250 yaw_err 0.393 std 1.114 lr 2.60e-05 kl 0.0105
+it 1420/32552 step 2181120 sps 1770 ret100 20.14 len100 1000 lin_err 0.246 yaw_err 0.511 std 1.115 lr 2.60e-05 kl 0.0080
+it 1430/32552 step 2196480 sps 1777 ret100 20.14 len100 1000 lin_err 0.239 yaw_err 0.440 std 1.116 lr 2.60e-05 kl 0.0063
+it 1440/32552 step 2211840 sps 1785 ret100 20.25 len100 1000 lin_err 0.193 yaw_err 0.396 std 1.117 lr 2.60e-05 kl 0.0095
+it 1450/32552 step 2227200 sps 1792 ret100 20.25 len100 1000 lin_err 0.256 yaw_err 0.412 std 1.117 lr 2.60e-05 kl 0.0148
+eval it 1450: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1460/32552 step 2242560 sps 1797 ret100 20.07 len100 1000 lin_err 0.248 yaw_err 0.421 std 1.118 lr 2.60e-05 kl 0.0108
+it 1470/32552 step 2257920 sps 1804 ret100 20.07 len100 1000 lin_err 0.259 yaw_err 0.432 std 1.118 lr 2.60e-05 kl 0.0049
+it 1480/32552 step 2273280 sps 1811 ret100 19.98 len100 1000 lin_err 0.273 yaw_err 0.510 std 1.119 lr 2.60e-05 kl 0.0111
+it 1490/32552 step 2288640 sps 1818 ret100 19.98 len100 1000 lin_err 0.235 yaw_err 0.462 std 1.120 lr 2.60e-05 kl 0.0165
+it 1500/32552 step 2304000 sps 1825 ret100 19.95 len100 1000 lin_err 0.288 yaw_err 0.389 std 1.120 lr 2.60e-05 kl 0.0038
+eval it 1500: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1510/32552 step 2319360 sps 1830 ret100 19.95 len100 1000 lin_err 0.270 yaw_err 0.459 std 1.121 lr 2.60e-05 kl 0.0086
+it 1520/32552 step 2334720 sps 1837 ret100 19.95 len100 1000 lin_err 0.240 yaw_err 0.481 std 1.122 lr 2.60e-05 kl 0.0086
+it 1530/32552 step 2350080 sps 1844 ret100 19.76 len100 1000 lin_err 0.260 yaw_err 0.452 std 1.123 lr 2.60e-05 kl 0.0121
+it 1540/32552 step 2365440 sps 1851 ret100 19.76 len100 1000 lin_err 0.219 yaw_err 0.403 std 1.124 lr 2.60e-05 kl 0.0149
+it 1550/32552 step 2380800 sps 1858 ret100 19.94 len100 1000 lin_err 0.247 yaw_err 0.405 std 1.124 lr 1.73e-05 kl 0.0112
+eval it 1550: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1560/32552 step 2396160 sps 1862 ret100 19.94 len100 1000 lin_err 0.237 yaw_err 0.447 std 1.125 lr 1.73e-05 kl 0.0114
+it 1570/32552 step 2411520 sps 1869 ret100 20.30 len100 1000 lin_err 0.258 yaw_err 0.464 std 1.125 lr 1.73e-05 kl 0.0120
+it 1580/32552 step 2426880 sps 1876 ret100 20.30 len100 1000 lin_err 0.226 yaw_err 0.382 std 1.125 lr 1.73e-05 kl 0.0093
+it 1590/32552 step 2442240 sps 1883 ret100 20.22 len100 1000 lin_err 0.233 yaw_err 0.534 std 1.126 lr 1.73e-05 kl 0.0089
+it 1600/32552 step 2457600 sps 1889 ret100 20.22 len100 1000 lin_err 0.229 yaw_err 0.501 std 1.126 lr 1.73e-05 kl 0.0101
+eval it 1600: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1610/32552 step 2472960 sps 1893 ret100 20.01 len100 1000 lin_err 0.274 yaw_err 0.378 std 1.126 lr 1.73e-05 kl 0.0129
+it 1620/32552 step 2488320 sps 1900 ret100 20.01 len100 1000 lin_err 0.223 yaw_err 0.378 std 1.127 lr 1.73e-05 kl 0.0106
+it 1630/32552 step 2503680 sps 1907 ret100 20.13 len100 1000 lin_err 0.235 yaw_err 0.489 std 1.127 lr 2.60e-05 kl 0.0088
+it 1640/32552 step 2519040 sps 1913 ret100 20.13 len100 1000 lin_err 0.255 yaw_err 0.476 std 1.128 lr 2.60e-05 kl 0.0109
+it 1650/32552 step 2534400 sps 1920 ret100 19.93 len100 1000 lin_err 0.207 yaw_err 0.374 std 1.129 lr 2.60e-05 kl 0.0125
+eval it 1650: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1660/32552 step 2549760 sps 1923 ret100 19.93 len100 1000 lin_err 0.226 yaw_err 0.486 std 1.130 lr 2.60e-05 kl 0.0062
+it 1670/32552 step 2565120 sps 1930 ret100 19.97 len100 1000 lin_err 0.259 yaw_err 0.441 std 1.131 lr 2.60e-05 kl 0.0095
+it 1680/32552 step 2580480 sps 1936 ret100 19.97 len100 1000 lin_err 0.254 yaw_err 0.432 std 1.131 lr 2.60e-05 kl 0.0130
+it 1690/32552 step 2595840 sps 1943 ret100 19.78 len100 1000 lin_err 0.201 yaw_err 0.428 std 1.132 lr 2.60e-05 kl 0.0098
+it 1700/32552 step 2611200 sps 1949 ret100 19.78 len100 1000 lin_err 0.234 yaw_err 0.477 std 1.132 lr 2.60e-05 kl 0.0088
+eval it 1700: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1710/32552 step 2626560 sps 1953 ret100 20.12 len100 1000 lin_err 0.256 yaw_err 0.518 std 1.133 lr 2.60e-05 kl 0.0095
+it 1720/32552 step 2641920 sps 1959 ret100 20.12 len100 1000 lin_err 0.244 yaw_err 0.413 std 1.134 lr 2.60e-05 kl 0.0102
+it 1730/32552 step 2657280 sps 1965 ret100 19.90 len100 1000 lin_err 0.255 yaw_err 0.570 std 1.134 lr 2.60e-05 kl 0.0090
+it 1740/32552 step 2672640 sps 1971 ret100 19.90 len100 1000 lin_err 0.251 yaw_err 0.421 std 1.135 lr 2.60e-05 kl 0.0170
+it 1750/32552 step 2688000 sps 1978 ret100 19.48 len100 1000 lin_err 0.271 yaw_err 0.504 std 1.136 lr 2.60e-05 kl 0.0095
+eval it 1750: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1760/32552 step 2703360 sps 1980 ret100 19.48 len100 1000 lin_err 0.235 yaw_err 0.435 std 1.136 lr 2.60e-05 kl 0.0071
+it 1770/32552 step 2718720 sps 1986 ret100 19.48 len100 1000 lin_err 0.197 yaw_err 0.368 std 1.137 lr 2.60e-05 kl 0.0114
+it 1780/32552 step 2734080 sps 1992 ret100 19.48 len100 1000 lin_err 0.221 yaw_err 0.383 std 1.137 lr 2.60e-05 kl 0.0173
+it 1790/32552 step 2749440 sps 1998 ret100 19.48 len100 1000 lin_err 0.247 yaw_err 0.413 std 1.138 lr 2.60e-05 kl 0.0111
+it 1800/32552 step 2764800 sps 2004 ret100 19.81 len100 1000 lin_err 0.215 yaw_err 0.299 std 1.138 lr 2.60e-05 kl 0.0137
+eval it 1800: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1810/32552 step 2780160 sps 2007 ret100 19.81 len100 1000 lin_err 0.258 yaw_err 0.504 std 1.139 lr 2.60e-05 kl 0.0078
+it 1820/32552 step 2795520 sps 2013 ret100 20.32 len100 1000 lin_err 0.210 yaw_err 0.328 std 1.139 lr 2.60e-05 kl 0.0128
+it 1830/32552 step 2810880 sps 2019 ret100 20.32 len100 1000 lin_err 0.276 yaw_err 0.510 std 1.140 lr 2.60e-05 kl 0.0115
+it 1840/32552 step 2826240 sps 2025 ret100 20.31 len100 1000 lin_err 0.234 yaw_err 0.418 std 1.141 lr 2.60e-05 kl 0.0094
+it 1850/32552 step 2841600 sps 2031 ret100 20.31 len100 1000 lin_err 0.214 yaw_err 0.417 std 1.142 lr 2.60e-05 kl 0.0145
+eval it 1850: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1860/32552 step 2856960 sps 2034 ret100 20.14 len100 1000 lin_err 0.253 yaw_err 0.345 std 1.142 lr 2.60e-05 kl 0.0066
+it 1870/32552 step 2872320 sps 2040 ret100 20.14 len100 1000 lin_err 0.248 yaw_err 0.494 std 1.143 lr 3.90e-05 kl 0.0133
+it 1880/32552 step 2887680 sps 2046 ret100 19.83 len100 1000 lin_err 0.237 yaw_err 0.534 std 1.143 lr 2.60e-05 kl 0.0110
+it 1890/32552 step 2903040 sps 2051 ret100 19.83 len100 1000 lin_err 0.276 yaw_err 0.517 std 1.144 lr 2.60e-05 kl 0.0110
+it 1900/32552 step 2918400 sps 2057 ret100 19.73 len100 1000 lin_err 0.227 yaw_err 0.506 std 1.144 lr 2.60e-05 kl 0.0051
+eval it 1900: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1910/32552 step 2933760 sps 2060 ret100 19.73 len100 1000 lin_err 0.250 yaw_err 0.377 std 1.145 lr 2.60e-05 kl 0.0116
+it 1920/32552 step 2949120 sps 2066 ret100 19.77 len100 1000 lin_err 0.257 yaw_err 0.552 std 1.146 lr 2.60e-05 kl 0.0093
+it 1930/32552 step 2964480 sps 2071 ret100 19.77 len100 1000 lin_err 0.219 yaw_err 0.493 std 1.147 lr 2.60e-05 kl 0.0106
+it 1940/32552 step 2979840 sps 2077 ret100 19.52 len100 1000 lin_err 0.228 yaw_err 0.401 std 1.148 lr 2.60e-05 kl 0.0095
+it 1950/32552 step 2995200 sps 2083 ret100 19.52 len100 1000 lin_err 0.234 yaw_err 0.354 std 1.149 lr 2.60e-05 kl 0.0148
+eval it 1950: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 1960/32552 step 3010560 sps 2086 ret100 20.19 len100 1000 lin_err 0.245 yaw_err 0.378 std 1.149 lr 1.73e-05 kl 0.0096
+it 1970/32552 step 3025920 sps 2091 ret100 20.19 len100 1000 lin_err 0.269 yaw_err 0.445 std 1.150 lr 2.60e-05 kl 0.0088
+it 1980/32552 step 3041280 sps 2097 ret100 20.32 len100 1000 lin_err 0.254 yaw_err 0.496 std 1.151 lr 2.60e-05 kl 0.0083
+it 1990/32552 step 3056640 sps 2102 ret100 20.32 len100 1000 lin_err 0.277 yaw_err 0.498 std 1.152 lr 2.60e-05 kl 0.0151
+it 2000/32552 step 3072000 sps 2108 ret100 20.32 len100 1000 lin_err 0.222 yaw_err 0.387 std 1.152 lr 3.90e-05 kl 0.0048
+eval it 2000: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2010/32552 step 3087360 sps 2111 ret100 20.32 len100 1000 lin_err 0.268 yaw_err 0.474 std 1.153 lr 2.60e-05 kl 0.0095
+it 2020/32552 step 3102720 sps 2116 ret100 20.32 len100 1000 lin_err 0.244 yaw_err 0.449 std 1.154 lr 3.90e-05 kl 0.0133
+it 2030/32552 step 3118080 sps 2121 ret100 19.52 len100 1000 lin_err 0.262 yaw_err 0.384 std 1.154 lr 3.90e-05 kl 0.0094
+it 2040/32552 step 3133440 sps 2127 ret100 19.52 len100 1000 lin_err 0.248 yaw_err 0.390 std 1.155 lr 2.60e-05 kl 0.0055
+it 2050/32552 step 3148800 sps 2132 ret100 19.25 len100 1000 lin_err 0.198 yaw_err 0.317 std 1.156 lr 2.60e-05 kl 0.0152
+eval it 2050: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2060/32552 step 3164160 sps 2135 ret100 19.25 len100 1000 lin_err 0.203 yaw_err 0.378 std 1.157 lr 2.60e-05 kl 0.0094
+it 2070/32552 step 3179520 sps 2140 ret100 19.89 len100 1000 lin_err 0.240 yaw_err 0.478 std 1.157 lr 2.60e-05 kl 0.0104
+it 2080/32552 step 3194880 sps 2145 ret100 19.89 len100 1000 lin_err 0.236 yaw_err 0.428 std 1.158 lr 2.60e-05 kl 0.0096
+it 2090/32552 step 3210240 sps 2151 ret100 20.25 len100 1000 lin_err 0.231 yaw_err 0.430 std 1.159 lr 2.60e-05 kl 0.0194
+it 2100/32552 step 3225600 sps 2156 ret100 20.25 len100 1000 lin_err 0.250 yaw_err 0.442 std 1.159 lr 2.60e-05 kl 0.0112
+eval it 2100: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2110/32552 step 3240960 sps 2158 ret100 20.50 len100 1000 lin_err 0.235 yaw_err 0.485 std 1.160 lr 2.60e-05 kl 0.0071
+it 2120/32552 step 3256320 sps 2164 ret100 20.50 len100 1000 lin_err 0.218 yaw_err 0.423 std 1.161 lr 2.60e-05 kl 0.0127
+it 2130/32552 step 3271680 sps 2169 ret100 20.23 len100 1000 lin_err 0.247 yaw_err 0.417 std 1.162 lr 2.60e-05 kl 0.0062
+it 2140/32552 step 3287040 sps 2174 ret100 20.23 len100 1000 lin_err 0.243 yaw_err 0.534 std 1.162 lr 2.60e-05 kl 0.0082
+it 2150/32552 step 3302400 sps 2179 ret100 20.16 len100 1000 lin_err 0.215 yaw_err 0.327 std 1.163 lr 2.60e-05 kl 0.0095
+eval it 2150: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2160/32552 step 3317760 sps 2182 ret100 20.16 len100 1000 lin_err 0.242 yaw_err 0.467 std 1.164 lr 2.60e-05 kl 0.0126
+it 2170/32552 step 3333120 sps 2187 ret100 20.37 len100 1000 lin_err 0.214 yaw_err 0.446 std 1.165 lr 2.60e-05 kl 0.0100
+it 2180/32552 step 3348480 sps 2192 ret100 20.37 len100 1000 lin_err 0.203 yaw_err 0.382 std 1.166 lr 2.60e-05 kl 0.0119
+it 2190/32552 step 3363840 sps 2197 ret100 20.69 len100 1000 lin_err 0.217 yaw_err 0.388 std 1.167 lr 2.60e-05 kl 0.0130
+it 2200/32552 step 3379200 sps 2202 ret100 20.69 len100 1000 lin_err 0.273 yaw_err 0.486 std 1.167 lr 2.60e-05 kl 0.0107
+eval it 2200: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2210/32552 step 3394560 sps 2204 ret100 20.78 len100 1000 lin_err 0.251 yaw_err 0.444 std 1.168 lr 2.60e-05 kl 0.0106
+it 2220/32552 step 3409920 sps 2209 ret100 20.78 len100 1000 lin_err 0.192 yaw_err 0.503 std 1.168 lr 2.60e-05 kl 0.0134
+it 2230/32552 step 3425280 sps 2214 ret100 20.56 len100 1000 lin_err 0.259 yaw_err 0.471 std 1.169 lr 2.60e-05 kl 0.0130
+it 2240/32552 step 3440640 sps 2219 ret100 20.56 len100 1000 lin_err 0.242 yaw_err 0.420 std 1.170 lr 2.60e-05 kl 0.0107
+it 2250/32552 step 3456000 sps 2224 ret100 20.15 len100 1000 lin_err 0.280 yaw_err 0.416 std 1.170 lr 2.60e-05 kl 0.0111
+eval it 2250: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2260/32552 step 3471360 sps 2226 ret100 20.15 len100 1000 lin_err 0.239 yaw_err 0.403 std 1.171 lr 2.60e-05 kl 0.0126
+it 2270/32552 step 3486720 sps 2231 ret100 20.15 len100 1000 lin_err 0.239 yaw_err 0.481 std 1.172 lr 1.73e-05 kl 0.0076
+it 2280/32552 step 3502080 sps 2236 ret100 20.11 len100 1000 lin_err 0.208 yaw_err 0.382 std 1.172 lr 2.60e-05 kl 0.0076
+it 2290/32552 step 3517440 sps 2241 ret100 20.11 len100 1000 lin_err 0.199 yaw_err 0.397 std 1.173 lr 2.60e-05 kl 0.0104
+it 2300/32552 step 3532800 sps 2245 ret100 20.14 len100 1000 lin_err 0.228 yaw_err 0.445 std 1.174 lr 2.60e-05 kl 0.0125
+eval it 2300: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2310/32552 step 3548160 sps 2248 ret100 20.14 len100 1000 lin_err 0.246 yaw_err 0.493 std 1.174 lr 2.60e-05 kl 0.0119
+it 2320/32552 step 3563520 sps 2252 ret100 20.12 len100 1000 lin_err 0.273 yaw_err 0.358 std 1.175 lr 2.60e-05 kl 0.0129
+it 2330/32552 step 3578880 sps 2257 ret100 20.12 len100 1000 lin_err 0.274 yaw_err 0.399 std 1.176 lr 2.60e-05 kl 0.0085
+it 2340/32552 step 3594240 sps 2262 ret100 20.30 len100 1000 lin_err 0.240 yaw_err 0.447 std 1.177 lr 2.60e-05 kl 0.0101
+it 2350/32552 step 3609600 sps 2266 ret100 20.30 len100 1000 lin_err 0.257 yaw_err 0.395 std 1.178 lr 2.60e-05 kl 0.0106
+eval it 2350: return 18.27 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2360/32552 step 3624960 sps 2268 ret100 19.94 len100 1000 lin_err 0.235 yaw_err 0.467 std 1.178 lr 2.60e-05 kl 0.0125
+it 2370/32552 step 3640320 sps 2273 ret100 19.94 len100 1000 lin_err 0.252 yaw_err 0.431 std 1.179 lr 2.60e-05 kl 0.0131
+it 2380/32552 step 3655680 sps 2277 ret100 19.81 len100 1000 lin_err 0.245 yaw_err 0.489 std 1.180 lr 2.60e-05 kl 0.0091
+it 2390/32552 step 3671040 sps 2282 ret100 19.81 len100 1000 lin_err 0.239 yaw_err 0.381 std 1.180 lr 1.73e-05 kl 0.0069
+it 2400/32552 step 3686400 sps 2287 ret100 19.52 len100 1000 lin_err 0.268 yaw_err 0.405 std 1.181 lr 1.73e-05 kl 0.0097
+eval it 2400: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2410/32552 step 3701760 sps 2289 ret100 19.52 len100 1000 lin_err 0.217 yaw_err 0.458 std 1.182 lr 2.60e-05 kl 0.0090
+it 2420/32552 step 3717120 sps 2293 ret100 19.59 len100 1000 lin_err 0.243 yaw_err 0.359 std 1.182 lr 2.60e-05 kl 0.0132
+it 2430/32552 step 3732480 sps 2298 ret100 19.59 len100 1000 lin_err 0.239 yaw_err 0.479 std 1.183 lr 2.60e-05 kl 0.0087
+it 2440/32552 step 3747840 sps 2302 ret100 19.81 len100 1000 lin_err 0.192 yaw_err 0.395 std 1.184 lr 3.90e-05 kl 0.0088
+it 2450/32552 step 3763200 sps 2307 ret100 19.81 len100 1000 lin_err 0.214 yaw_err 0.400 std 1.185 lr 2.60e-05 kl 0.0066
+eval it 2450: return 18.27 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2460/32552 step 3778560 sps 2309 ret100 20.43 len100 1000 lin_err 0.262 yaw_err 0.482 std 1.186 lr 2.60e-05 kl 0.0115
+it 2470/32552 step 3793920 sps 2313 ret100 20.43 len100 1000 lin_err 0.250 yaw_err 0.499 std 1.186 lr 2.60e-05 kl 0.0061
+it 2480/32552 step 3809280 sps 2317 ret100 20.37 len100 1000 lin_err 0.271 yaw_err 0.460 std 1.187 lr 2.60e-05 kl 0.0090
+it 2490/32552 step 3824640 sps 2322 ret100 20.37 len100 1000 lin_err 0.220 yaw_err 0.391 std 1.187 lr 2.60e-05 kl 0.0110
+it 2500/32552 step 3840000 sps 2326 ret100 20.41 len100 1000 lin_err 0.214 yaw_err 0.413 std 1.188 lr 2.60e-05 kl 0.0079
+eval it 2500: return 18.24 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2510/32552 step 3855360 sps 2328 ret100 20.41 len100 1000 lin_err 0.207 yaw_err 0.408 std 1.189 lr 2.60e-05 kl 0.0107
+it 2520/32552 step 3870720 sps 2332 ret100 20.41 len100 1000 lin_err 0.267 yaw_err 0.436 std 1.190 lr 2.60e-05 kl 0.0090
+it 2530/32552 step 3886080 sps 2336 ret100 20.24 len100 1000 lin_err 0.229 yaw_err 0.438 std 1.190 lr 2.60e-05 kl 0.0141
+it 2540/32552 step 3901440 sps 2341 ret100 20.24 len100 1000 lin_err 0.281 yaw_err 0.416 std 1.191 lr 1.73e-05 kl 0.0093
+it 2550/32552 step 3916800 sps 2345 ret100 20.52 len100 1000 lin_err 0.230 yaw_err 0.388 std 1.191 lr 1.73e-05 kl 0.0148
+eval it 2550: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2560/32552 step 3932160 sps 2347 ret100 20.52 len100 1000 lin_err 0.231 yaw_err 0.383 std 1.191 lr 1.73e-05 kl 0.0097
+it 2570/32552 step 3947520 sps 2351 ret100 20.49 len100 1000 lin_err 0.233 yaw_err 0.456 std 1.192 lr 1.73e-05 kl 0.0089
+it 2580/32552 step 3962880 sps 2355 ret100 20.49 len100 1000 lin_err 0.246 yaw_err 0.484 std 1.192 lr 1.73e-05 kl 0.0097
+it 2590/32552 step 3978240 sps 2359 ret100 20.19 len100 1000 lin_err 0.220 yaw_err 0.488 std 1.193 lr 1.73e-05 kl 0.0081
+it 2600/32552 step 3993600 sps 2364 ret100 20.19 len100 1000 lin_err 0.238 yaw_err 0.491 std 1.193 lr 1.73e-05 kl 0.0108
+eval it 2600: return 18.24 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2610/32552 step 4008960 sps 2365 ret100 20.25 len100 1000 lin_err 0.242 yaw_err 0.406 std 1.194 lr 2.60e-05 kl 0.0155
+it 2620/32552 step 4024320 sps 2369 ret100 20.25 len100 1000 lin_err 0.242 yaw_err 0.393 std 1.194 lr 2.60e-05 kl 0.0109
+it 2630/32552 step 4039680 sps 2373 ret100 20.04 len100 1000 lin_err 0.223 yaw_err 0.398 std 1.195 lr 2.60e-05 kl 0.0086
+it 2640/32552 step 4055040 sps 2378 ret100 20.04 len100 1000 lin_err 0.230 yaw_err 0.413 std 1.196 lr 1.73e-05 kl 0.0098
+it 2650/32552 step 4070400 sps 2382 ret100 20.32 len100 1000 lin_err 0.234 yaw_err 0.390 std 1.196 lr 1.73e-05 kl 0.0065
+eval it 2650: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2660/32552 step 4085760 sps 2383 ret100 20.32 len100 1000 lin_err 0.239 yaw_err 0.454 std 1.197 lr 1.73e-05 kl 0.0067
+it 2670/32552 step 4101120 sps 2387 ret100 20.14 len100 1000 lin_err 0.201 yaw_err 0.373 std 1.197 lr 2.60e-05 kl 0.0046
+it 2680/32552 step 4116480 sps 2391 ret100 20.14 len100 1000 lin_err 0.254 yaw_err 0.384 std 1.197 lr 2.60e-05 kl 0.0142
+it 2690/32552 step 4131840 sps 2395 ret100 20.36 len100 1000 lin_err 0.194 yaw_err 0.326 std 1.198 lr 1.73e-05 kl 0.0087
+it 2700/32552 step 4147200 sps 2399 ret100 20.36 len100 1000 lin_err 0.253 yaw_err 0.411 std 1.198 lr 1.73e-05 kl 0.0080
+eval it 2700: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2710/32552 step 4162560 sps 2401 ret100 20.55 len100 1000 lin_err 0.225 yaw_err 0.475 std 1.199 lr 1.73e-05 kl 0.0062
+it 2720/32552 step 4177920 sps 2405 ret100 20.55 len100 1000 lin_err 0.260 yaw_err 0.529 std 1.199 lr 1.73e-05 kl 0.0076
+it 2730/32552 step 4193280 sps 2409 ret100 20.74 len100 1000 lin_err 0.270 yaw_err 0.545 std 1.200 lr 1.73e-05 kl 0.0055
+it 2740/32552 step 4208640 sps 2413 ret100 20.74 len100 1000 lin_err 0.254 yaw_err 0.421 std 1.200 lr 1.73e-05 kl 0.0058
+it 2750/32552 step 4224000 sps 2417 ret100 20.23 len100 1000 lin_err 0.244 yaw_err 0.413 std 1.201 lr 1.73e-05 kl 0.0072
+eval it 2750: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2760/32552 step 4239360 sps 2418 ret100 20.23 len100 1000 lin_err 0.222 yaw_err 0.406 std 1.201 lr 2.60e-05 kl 0.0117
+it 2770/32552 step 4254720 sps 2421 ret100 20.23 len100 1000 lin_err 0.196 yaw_err 0.407 std 1.202 lr 2.60e-05 kl 0.0094
+it 2780/32552 step 4270080 sps 2424 ret100 20.51 len100 1000 lin_err 0.199 yaw_err 0.428 std 1.203 lr 2.60e-05 kl 0.0128
+it 2790/32552 step 4285440 sps 2428 ret100 20.51 len100 1000 lin_err 0.211 yaw_err 0.379 std 1.204 lr 2.60e-05 kl 0.0114
+it 2800/32552 step 4300800 sps 2432 ret100 20.66 len100 1000 lin_err 0.238 yaw_err 0.491 std 1.205 lr 2.60e-05 kl 0.0069
+eval it 2800: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2810/32552 step 4316160 sps 2433 ret100 20.66 len100 1000 lin_err 0.255 yaw_err 0.429 std 1.206 lr 2.60e-05 kl 0.0123
+it 2820/32552 step 4331520 sps 2436 ret100 20.63 len100 1000 lin_err 0.250 yaw_err 0.511 std 1.207 lr 2.60e-05 kl 0.0099
+it 2830/32552 step 4346880 sps 2440 ret100 20.63 len100 1000 lin_err 0.242 yaw_err 0.399 std 1.207 lr 2.60e-05 kl 0.0108
+it 2840/32552 step 4362240 sps 2443 ret100 20.16 len100 1000 lin_err 0.267 yaw_err 0.459 std 1.208 lr 2.60e-05 kl 0.0106
+it 2850/32552 step 4377600 sps 2447 ret100 20.16 len100 1000 lin_err 0.209 yaw_err 0.400 std 1.209 lr 2.60e-05 kl 0.0138
+eval it 2850: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2860/32552 step 4392960 sps 2448 ret100 19.67 len100 1000 lin_err 0.248 yaw_err 0.522 std 1.209 lr 2.60e-05 kl 0.0136
+it 2870/32552 step 4408320 sps 2451 ret100 19.67 len100 1000 lin_err 0.219 yaw_err 0.381 std 1.210 lr 2.60e-05 kl 0.0150
+it 2880/32552 step 4423680 sps 2455 ret100 19.93 len100 1000 lin_err 0.243 yaw_err 0.479 std 1.211 lr 2.60e-05 kl 0.0143
+it 2890/32552 step 4439040 sps 2458 ret100 19.93 len100 1000 lin_err 0.275 yaw_err 0.502 std 1.212 lr 2.60e-05 kl 0.0087
+it 2900/32552 step 4454400 sps 2462 ret100 19.96 len100 1000 lin_err 0.239 yaw_err 0.385 std 1.213 lr 2.60e-05 kl 0.0058
+eval it 2900: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2910/32552 step 4469760 sps 2463 ret100 19.96 len100 1000 lin_err 0.227 yaw_err 0.382 std 1.213 lr 1.73e-05 kl 0.0080
+it 2920/32552 step 4485120 sps 2466 ret100 20.37 len100 1000 lin_err 0.250 yaw_err 0.452 std 1.214 lr 1.73e-05 kl 0.0052
+it 2930/32552 step 4500480 sps 2469 ret100 20.37 len100 1000 lin_err 0.202 yaw_err 0.495 std 1.214 lr 1.73e-05 kl 0.0067
+it 2940/32552 step 4515840 sps 2473 ret100 20.23 len100 1000 lin_err 0.269 yaw_err 0.427 std 1.215 lr 1.73e-05 kl 0.0075
+it 2950/32552 step 4531200 sps 2476 ret100 20.23 len100 1000 lin_err 0.205 yaw_err 0.417 std 1.215 lr 1.73e-05 kl 0.0091
+eval it 2950: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 2960/32552 step 4546560 sps 2477 ret100 20.26 len100 1000 lin_err 0.228 yaw_err 0.440 std 1.216 lr 1.73e-05 kl 0.0030
+it 2970/32552 step 4561920 sps 2481 ret100 20.26 len100 1000 lin_err 0.230 yaw_err 0.512 std 1.216 lr 2.60e-05 kl 0.0116
+it 2980/32552 step 4577280 sps 2485 ret100 19.89 len100 1000 lin_err 0.253 yaw_err 0.454 std 1.217 lr 2.60e-05 kl 0.0091
+it 2990/32552 step 4592640 sps 2488 ret100 19.89 len100 1000 lin_err 0.256 yaw_err 0.476 std 1.218 lr 2.60e-05 kl 0.0086
+it 3000/32552 step 4608000 sps 2492 ret100 19.17 len100 1000 lin_err 0.262 yaw_err 0.559 std 1.218 lr 2.60e-05 kl 0.0133
+eval it 3000: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3010/32552 step 4623360 sps 2493 ret100 19.17 len100 1000 lin_err 0.260 yaw_err 0.497 std 1.218 lr 2.60e-05 kl 0.0142
+it 3020/32552 step 4638720 sps 2497 ret100 19.17 len100 1000 lin_err 0.166 yaw_err 0.416 std 1.219 lr 2.60e-05 kl 0.0072
+it 3030/32552 step 4654080 sps 2500 ret100 19.41 len100 1000 lin_err 0.245 yaw_err 0.421 std 1.220 lr 2.60e-05 kl 0.0116
+it 3040/32552 step 4669440 sps 2503 ret100 19.41 len100 1000 lin_err 0.225 yaw_err 0.518 std 1.221 lr 2.60e-05 kl 0.0085
+it 3050/32552 step 4684800 sps 2507 ret100 19.73 len100 1000 lin_err 0.229 yaw_err 0.347 std 1.221 lr 2.60e-05 kl 0.0153
+eval it 3050: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3060/32552 step 4700160 sps 2508 ret100 19.73 len100 1000 lin_err 0.215 yaw_err 0.419 std 1.222 lr 2.60e-05 kl 0.0078
+it 3070/32552 step 4715520 sps 2511 ret100 20.25 len100 1000 lin_err 0.198 yaw_err 0.389 std 1.222 lr 1.73e-05 kl 0.0154
+it 3080/32552 step 4730880 sps 2515 ret100 20.25 len100 1000 lin_err 0.239 yaw_err 0.325 std 1.223 lr 1.73e-05 kl 0.0075
+it 3090/32552 step 4746240 sps 2518 ret100 20.73 len100 1000 lin_err 0.203 yaw_err 0.401 std 1.223 lr 1.73e-05 kl 0.0121
+it 3100/32552 step 4761600 sps 2522 ret100 20.73 len100 1000 lin_err 0.265 yaw_err 0.498 std 1.224 lr 1.73e-05 kl 0.0089
+eval it 3100: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3110/32552 step 4776960 sps 2522 ret100 20.62 len100 1000 lin_err 0.220 yaw_err 0.416 std 1.224 lr 1.73e-05 kl 0.0077
+it 3120/32552 step 4792320 sps 2526 ret100 20.62 len100 1000 lin_err 0.250 yaw_err 0.408 std 1.225 lr 1.73e-05 kl 0.0127
+it 3130/32552 step 4807680 sps 2529 ret100 20.60 len100 1000 lin_err 0.262 yaw_err 0.382 std 1.225 lr 1.73e-05 kl 0.0055
+it 3140/32552 step 4823040 sps 2532 ret100 20.60 len100 1000 lin_err 0.244 yaw_err 0.429 std 1.226 lr 1.73e-05 kl 0.0082
+it 3150/32552 step 4838400 sps 2536 ret100 20.22 len100 1000 lin_err 0.281 yaw_err 0.520 std 1.226 lr 2.60e-05 kl 0.0067
+eval it 3150: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3160/32552 step 4853760 sps 2537 ret100 20.22 len100 1000 lin_err 0.234 yaw_err 0.382 std 1.227 lr 2.60e-05 kl 0.0127
+it 3170/32552 step 4869120 sps 2540 ret100 19.89 len100 1000 lin_err 0.232 yaw_err 0.405 std 1.227 lr 2.60e-05 kl 0.0068
+it 3180/32552 step 4884480 sps 2543 ret100 19.89 len100 1000 lin_err 0.278 yaw_err 0.508 std 1.228 lr 2.60e-05 kl 0.0099
+it 3190/32552 step 4899840 sps 2546 ret100 19.57 len100 1000 lin_err 0.263 yaw_err 0.390 std 1.228 lr 2.60e-05 kl 0.0060
+it 3200/32552 step 4915200 sps 2550 ret100 19.57 len100 1000 lin_err 0.251 yaw_err 0.328 std 1.229 lr 2.60e-05 kl 0.0079
+eval it 3200: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3210/32552 step 4930560 sps 2551 ret100 19.76 len100 1000 lin_err 0.254 yaw_err 0.453 std 1.230 lr 2.60e-05 kl 0.0088
+it 3220/32552 step 4945920 sps 2554 ret100 19.76 len100 1000 lin_err 0.262 yaw_err 0.498 std 1.230 lr 2.60e-05 kl 0.0109
+it 3230/32552 step 4961280 sps 2557 ret100 19.49 len100 1000 lin_err 0.252 yaw_err 0.462 std 1.231 lr 2.60e-05 kl 0.0096
+it 3240/32552 step 4976640 sps 2561 ret100 19.49 len100 1000 lin_err 0.243 yaw_err 0.436 std 1.232 lr 2.60e-05 kl 0.0124
+it 3250/32552 step 4992000 sps 2564 ret100 19.85 len100 1000 lin_err 0.215 yaw_err 0.445 std 1.233 lr 2.60e-05 kl 0.0112
+eval it 3250: return 18.22 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3260/32552 step 5007360 sps 2564 ret100 19.85 len100 1000 lin_err 0.193 yaw_err 0.429 std 1.233 lr 2.60e-05 kl 0.0128
+it 3270/32552 step 5022720 sps 2567 ret100 19.85 len100 1000 lin_err 0.219 yaw_err 0.437 std 1.234 lr 2.60e-05 kl 0.0142
+it 3280/32552 step 5038080 sps 2570 ret100 19.97 len100 1000 lin_err 0.244 yaw_err 0.368 std 1.234 lr 2.60e-05 kl 0.0103
+it 3290/32552 step 5053440 sps 2573 ret100 19.97 len100 1000 lin_err 0.214 yaw_err 0.412 std 1.235 lr 2.60e-05 kl 0.0123
+it 3300/32552 step 5068800 sps 2576 ret100 20.49 len100 1000 lin_err 0.212 yaw_err 0.389 std 1.236 lr 2.60e-05 kl 0.0106
+eval it 3300: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3310/32552 step 5084160 sps 2576 ret100 20.49 len100 1000 lin_err 0.272 yaw_err 0.380 std 1.237 lr 2.60e-05 kl 0.0121
+it 3320/32552 step 5099520 sps 2579 ret100 20.58 len100 1000 lin_err 0.264 yaw_err 0.460 std 1.237 lr 2.60e-05 kl 0.0108
+it 3330/32552 step 5114880 sps 2582 ret100 20.58 len100 1000 lin_err 0.179 yaw_err 0.366 std 1.238 lr 2.60e-05 kl 0.0118
+it 3340/32552 step 5130240 sps 2585 ret100 20.62 len100 1000 lin_err 0.231 yaw_err 0.392 std 1.239 lr 2.60e-05 kl 0.0130
+it 3350/32552 step 5145600 sps 2587 ret100 20.62 len100 1000 lin_err 0.280 yaw_err 0.411 std 1.239 lr 2.60e-05 kl 0.0105
+eval it 3350: return 18.23 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3360/32552 step 5160960 sps 2588 ret100 20.40 len100 1000 lin_err 0.211 yaw_err 0.393 std 1.240 lr 2.60e-05 kl 0.0130
+it 3370/32552 step 5176320 sps 2591 ret100 20.40 len100 1000 lin_err 0.198 yaw_err 0.456 std 1.241 lr 2.60e-05 kl 0.0133
+it 3380/32552 step 5191680 sps 2594 ret100 20.54 len100 1000 lin_err 0.242 yaw_err 0.327 std 1.242 lr 2.60e-05 kl 0.0112
+it 3390/32552 step 5207040 sps 2596 ret100 20.54 len100 1000 lin_err 0.246 yaw_err 0.394 std 1.243 lr 2.60e-05 kl 0.0097
+it 3400/32552 step 5222400 sps 2599 ret100 20.51 len100 1000 lin_err 0.215 yaw_err 0.426 std 1.243 lr 2.60e-05 kl 0.0098
+eval it 3400: return 18.28 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3410/32552 step 5237760 sps 2599 ret100 20.51 len100 1000 lin_err 0.201 yaw_err 0.382 std 1.244 lr 2.60e-05 kl 0.0105
+it 3420/32552 step 5253120 sps 2602 ret100 20.95 len100 1000 lin_err 0.261 yaw_err 0.468 std 1.244 lr 2.60e-05 kl 0.0112
+it 3430/32552 step 5268480 sps 2605 ret100 20.95 len100 1000 lin_err 0.220 yaw_err 0.350 std 1.245 lr 2.60e-05 kl 0.0136
+it 3440/32552 step 5283840 sps 2608 ret100 20.45 len100 1000 lin_err 0.241 yaw_err 0.409 std 1.246 lr 2.60e-05 kl 0.0106
+it 3450/32552 step 5299200 sps 2610 ret100 20.45 len100 1000 lin_err 0.250 yaw_err 0.449 std 1.246 lr 2.60e-05 kl 0.0157
+eval it 3450: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3460/32552 step 5314560 sps 2611 ret100 20.39 len100 1000 lin_err 0.231 yaw_err 0.303 std 1.247 lr 1.73e-05 kl 0.0076
+it 3470/32552 step 5329920 sps 2613 ret100 20.39 len100 1000 lin_err 0.225 yaw_err 0.420 std 1.247 lr 1.73e-05 kl 0.0098
+it 3480/32552 step 5345280 sps 2616 ret100 20.30 len100 1000 lin_err 0.266 yaw_err 0.474 std 1.248 lr 1.73e-05 kl 0.0099
+it 3490/32552 step 5360640 sps 2619 ret100 20.30 len100 1000 lin_err 0.260 yaw_err 0.349 std 1.248 lr 1.73e-05 kl 0.0082
+it 3500/32552 step 5376000 sps 2622 ret100 20.38 len100 1000 lin_err 0.237 yaw_err 0.448 std 1.249 lr 1.73e-05 kl 0.0108
+eval it 3500: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3510/32552 step 5391360 sps 2622 ret100 20.38 len100 1000 lin_err 0.226 yaw_err 0.386 std 1.250 lr 1.73e-05 kl 0.0062
+it 3520/32552 step 5406720 sps 2624 ret100 20.38 len100 1000 lin_err 0.217 yaw_err 0.456 std 1.250 lr 1.73e-05 kl 0.0098
+it 3530/32552 step 5422080 sps 2627 ret100 20.66 len100 1000 lin_err 0.237 yaw_err 0.415 std 1.251 lr 1.73e-05 kl 0.0157
+it 3540/32552 step 5437440 sps 2630 ret100 20.66 len100 1000 lin_err 0.260 yaw_err 0.400 std 1.252 lr 1.73e-05 kl 0.0167
+it 3550/32552 step 5452800 sps 2632 ret100 20.09 len100 1000 lin_err 0.283 yaw_err 0.483 std 1.253 lr 2.60e-05 kl 0.0130
+eval it 3550: return 18.28 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3560/32552 step 5468160 sps 2633 ret100 20.09 len100 1000 lin_err 0.229 yaw_err 0.421 std 1.254 lr 2.60e-05 kl 0.0139
+it 3570/32552 step 5483520 sps 2635 ret100 20.07 len100 1000 lin_err 0.197 yaw_err 0.376 std 1.254 lr 2.60e-05 kl 0.0149
+it 3580/32552 step 5498880 sps 2638 ret100 20.07 len100 1000 lin_err 0.264 yaw_err 0.468 std 1.255 lr 1.73e-05 kl 0.0108
+it 3590/32552 step 5514240 sps 2641 ret100 20.04 len100 1000 lin_err 0.196 yaw_err 0.354 std 1.255 lr 1.73e-05 kl 0.0101
+it 3600/32552 step 5529600 sps 2643 ret100 20.04 len100 1000 lin_err 0.249 yaw_err 0.377 std 1.256 lr 1.73e-05 kl 0.0082
+eval it 3600: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3610/32552 step 5544960 sps 2643 ret100 20.51 len100 1000 lin_err 0.214 yaw_err 0.362 std 1.256 lr 1.73e-05 kl 0.0154
+it 3620/32552 step 5560320 sps 2646 ret100 20.51 len100 1000 lin_err 0.267 yaw_err 0.434 std 1.257 lr 1.73e-05 kl 0.0130
+it 3630/32552 step 5575680 sps 2648 ret100 20.64 len100 1000 lin_err 0.258 yaw_err 0.370 std 1.257 lr 1.73e-05 kl 0.0088
+it 3640/32552 step 5591040 sps 2651 ret100 20.64 len100 1000 lin_err 0.208 yaw_err 0.441 std 1.258 lr 1.73e-05 kl 0.0126
+it 3650/32552 step 5606400 sps 2654 ret100 20.78 len100 1000 lin_err 0.215 yaw_err 0.418 std 1.258 lr 1.73e-05 kl 0.0067
+eval it 3650: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3660/32552 step 5621760 sps 2654 ret100 20.78 len100 1000 lin_err 0.265 yaw_err 0.377 std 1.258 lr 1.73e-05 kl 0.0127
+it 3670/32552 step 5637120 sps 2656 ret100 20.69 len100 1000 lin_err 0.275 yaw_err 0.516 std 1.259 lr 1.73e-05 kl 0.0098
+it 3680/32552 step 5652480 sps 2658 ret100 20.69 len100 1000 lin_err 0.238 yaw_err 0.439 std 1.260 lr 1.73e-05 kl 0.0130
+it 3690/32552 step 5667840 sps 2661 ret100 20.45 len100 1000 lin_err 0.256 yaw_err 0.489 std 1.260 lr 1.73e-05 kl 0.0078
+it 3700/32552 step 5683200 sps 2664 ret100 20.45 len100 1000 lin_err 0.268 yaw_err 0.581 std 1.261 lr 1.73e-05 kl 0.0089
+eval it 3700: return 18.41 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3710/32552 step 5698560 sps 2664 ret100 19.76 len100 1000 lin_err 0.228 yaw_err 0.518 std 1.261 lr 2.60e-05 kl 0.0089
+it 3720/32552 step 5713920 sps 2666 ret100 19.76 len100 1000 lin_err 0.231 yaw_err 0.429 std 1.262 lr 2.60e-05 kl 0.0071
+it 3730/32552 step 5729280 sps 2669 ret100 19.90 len100 1000 lin_err 0.266 yaw_err 0.483 std 1.263 lr 1.73e-05 kl 0.0103
+it 3740/32552 step 5744640 sps 2671 ret100 19.90 len100 1000 lin_err 0.240 yaw_err 0.423 std 1.263 lr 1.73e-05 kl 0.0071
+it 3750/32552 step 5760000 sps 2674 ret100 19.56 len100 1000 lin_err 0.301 yaw_err 0.395 std 1.264 lr 1.73e-05 kl 0.0092
+eval it 3750: return 18.33 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3760/32552 step 5775360 sps 2674 ret100 19.56 len100 1000 lin_err 0.273 yaw_err 0.379 std 1.265 lr 1.73e-05 kl 0.0161
+it 3770/32552 step 5790720 sps 2676 ret100 19.56 len100 1000 lin_err 0.272 yaw_err 0.407 std 1.265 lr 1.73e-05 kl 0.0107
+it 3780/32552 step 5806080 sps 2679 ret100 20.03 len100 1000 lin_err 0.220 yaw_err 0.396 std 1.266 lr 1.73e-05 kl 0.0143
+it 3790/32552 step 5821440 sps 2681 ret100 20.03 len100 1000 lin_err 0.235 yaw_err 0.486 std 1.266 lr 1.73e-05 kl 0.0076
+it 3800/32552 step 5836800 sps 2684 ret100 20.00 len100 1000 lin_err 0.231 yaw_err 0.479 std 1.266 lr 1.73e-05 kl 0.0081
+eval it 3800: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3810/32552 step 5852160 sps 2684 ret100 20.00 len100 1000 lin_err 0.242 yaw_err 0.499 std 1.267 lr 1.73e-05 kl 0.0156
+it 3820/32552 step 5867520 sps 2686 ret100 20.08 len100 1000 lin_err 0.277 yaw_err 0.408 std 1.267 lr 1.73e-05 kl 0.0110
+it 3830/32552 step 5882880 sps 2688 ret100 20.08 len100 1000 lin_err 0.214 yaw_err 0.433 std 1.268 lr 1.73e-05 kl 0.0098
+it 3840/32552 step 5898240 sps 2691 ret100 20.36 len100 1000 lin_err 0.246 yaw_err 0.461 std 1.268 lr 1.73e-05 kl 0.0106
+it 3850/32552 step 5913600 sps 2693 ret100 20.36 len100 1000 lin_err 0.265 yaw_err 0.512 std 1.269 lr 1.73e-05 kl 0.0097
+eval it 3850: return 18.28 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3860/32552 step 5928960 sps 2693 ret100 20.10 len100 1000 lin_err 0.283 yaw_err 0.454 std 1.270 lr 2.60e-05 kl 0.0050
+it 3870/32552 step 5944320 sps 2696 ret100 20.10 len100 1000 lin_err 0.233 yaw_err 0.462 std 1.270 lr 2.60e-05 kl 0.0131
+it 3880/32552 step 5959680 sps 2698 ret100 19.99 len100 1000 lin_err 0.245 yaw_err 0.421 std 1.271 lr 2.60e-05 kl 0.0110
+it 3890/32552 step 5975040 sps 2701 ret100 19.99 len100 1000 lin_err 0.216 yaw_err 0.391 std 1.272 lr 2.60e-05 kl 0.0137
+it 3900/32552 step 5990400 sps 2703 ret100 19.93 len100 1000 lin_err 0.248 yaw_err 0.497 std 1.272 lr 2.60e-05 kl 0.0080
+eval it 3900: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3910/32552 step 6005760 sps 2703 ret100 19.93 len100 1000 lin_err 0.302 yaw_err 0.473 std 1.274 lr 2.60e-05 kl 0.0088
+it 3920/32552 step 6021120 sps 2705 ret100 19.92 len100 1000 lin_err 0.230 yaw_err 0.314 std 1.275 lr 2.60e-05 kl 0.0115
+it 3930/32552 step 6036480 sps 2708 ret100 19.92 len100 1000 lin_err 0.303 yaw_err 0.416 std 1.276 lr 2.60e-05 kl 0.0091
+it 3940/32552 step 6051840 sps 2710 ret100 20.04 len100 1000 lin_err 0.248 yaw_err 0.377 std 1.277 lr 2.60e-05 kl 0.0108
+it 3950/32552 step 6067200 sps 2712 ret100 20.04 len100 1000 lin_err 0.281 yaw_err 0.466 std 1.278 lr 2.60e-05 kl 0.0098
+eval it 3950: return 18.28 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 3960/32552 step 6082560 sps 2712 ret100 19.85 len100 1000 lin_err 0.214 yaw_err 0.374 std 1.278 lr 2.60e-05 kl 0.0100
+it 3970/32552 step 6097920 sps 2715 ret100 19.85 len100 1000 lin_err 0.251 yaw_err 0.387 std 1.279 lr 2.60e-05 kl 0.0089
+it 3980/32552 step 6113280 sps 2717 ret100 20.46 len100 1000 lin_err 0.225 yaw_err 0.499 std 1.280 lr 2.60e-05 kl 0.0166
+it 3990/32552 step 6128640 sps 2719 ret100 20.46 len100 1000 lin_err 0.222 yaw_err 0.428 std 1.280 lr 2.60e-05 kl 0.0103
+it 4000/32552 step 6144000 sps 2721 ret100 20.55 len100 1000 lin_err 0.237 yaw_err 0.374 std 1.281 lr 2.60e-05 kl 0.0158
+eval it 4000: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4010/32552 step 6159360 sps 2721 ret100 20.55 len100 1000 lin_err 0.232 yaw_err 0.431 std 1.281 lr 2.60e-05 kl 0.0120
+it 4020/32552 step 6174720 sps 2724 ret100 20.55 len100 1000 lin_err 0.227 yaw_err 0.382 std 1.282 lr 2.60e-05 kl 0.0091
+it 4030/32552 step 6190080 sps 2726 ret100 20.78 len100 1000 lin_err 0.232 yaw_err 0.418 std 1.283 lr 1.73e-05 kl 0.0106
+it 4040/32552 step 6205440 sps 2728 ret100 20.78 len100 1000 lin_err 0.227 yaw_err 0.371 std 1.283 lr 1.73e-05 kl 0.0116
+it 4050/32552 step 6220800 sps 2730 ret100 20.79 len100 1000 lin_err 0.306 yaw_err 0.429 std 1.284 lr 1.73e-05 kl 0.0136
+eval it 4050: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4060/32552 step 6236160 sps 2730 ret100 20.79 len100 1000 lin_err 0.227 yaw_err 0.476 std 1.285 lr 2.60e-05 kl 0.0116
+it 4070/32552 step 6251520 sps 2733 ret100 20.42 len100 1000 lin_err 0.273 yaw_err 0.394 std 1.286 lr 1.73e-05 kl 0.0234
+it 4080/32552 step 6266880 sps 2735 ret100 20.42 len100 1000 lin_err 0.272 yaw_err 0.422 std 1.286 lr 1.73e-05 kl 0.0106
+it 4090/32552 step 6282240 sps 2737 ret100 20.12 len100 1000 lin_err 0.280 yaw_err 0.515 std 1.287 lr 1.73e-05 kl 0.0120
+it 4100/32552 step 6297600 sps 2739 ret100 20.12 len100 1000 lin_err 0.230 yaw_err 0.381 std 1.287 lr 2.60e-05 kl 0.0049
+eval it 4100: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4110/32552 step 6312960 sps 2739 ret100 19.71 len100 1000 lin_err 0.248 yaw_err 0.432 std 1.288 lr 2.60e-05 kl 0.0196
+it 4120/32552 step 6328320 sps 2741 ret100 19.71 len100 1000 lin_err 0.254 yaw_err 0.344 std 1.289 lr 2.60e-05 kl 0.0176
+it 4130/32552 step 6343680 sps 2743 ret100 19.90 len100 1000 lin_err 0.217 yaw_err 0.447 std 1.290 lr 2.60e-05 kl 0.0104
+it 4140/32552 step 6359040 sps 2746 ret100 19.90 len100 1000 lin_err 0.237 yaw_err 0.455 std 1.290 lr 2.60e-05 kl 0.0116
+it 4150/32552 step 6374400 sps 2748 ret100 20.12 len100 1000 lin_err 0.264 yaw_err 0.503 std 1.292 lr 2.60e-05 kl 0.0107
+eval it 4150: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4160/32552 step 6389760 sps 2748 ret100 20.12 len100 1000 lin_err 0.244 yaw_err 0.369 std 1.292 lr 1.73e-05 kl 0.0080
+it 4170/32552 step 6405120 sps 2750 ret100 20.28 len100 1000 lin_err 0.216 yaw_err 0.442 std 1.293 lr 1.73e-05 kl 0.0087
+it 4180/32552 step 6420480 sps 2752 ret100 20.28 len100 1000 lin_err 0.242 yaw_err 0.424 std 1.294 lr 1.73e-05 kl 0.0131
+it 4190/32552 step 6435840 sps 2754 ret100 20.40 len100 1000 lin_err 0.246 yaw_err 0.477 std 1.294 lr 1.73e-05 kl 0.0066
+it 4200/32552 step 6451200 sps 2756 ret100 20.40 len100 1000 lin_err 0.239 yaw_err 0.382 std 1.294 lr 1.73e-05 kl 0.0079
+eval it 4200: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4210/32552 step 6466560 sps 2756 ret100 20.46 len100 1000 lin_err 0.225 yaw_err 0.342 std 1.295 lr 1.73e-05 kl 0.0084
+it 4220/32552 step 6481920 sps 2758 ret100 20.46 len100 1000 lin_err 0.304 yaw_err 0.465 std 1.295 lr 1.73e-05 kl 0.0057
+it 4230/32552 step 6497280 sps 2761 ret100 20.17 len100 1000 lin_err 0.262 yaw_err 0.466 std 1.296 lr 1.73e-05 kl 0.0053
+it 4240/32552 step 6512640 sps 2763 ret100 20.17 len100 1000 lin_err 0.245 yaw_err 0.523 std 1.296 lr 1.73e-05 kl 0.0138
+it 4250/32552 step 6528000 sps 2765 ret100 19.99 len100 1000 lin_err 0.213 yaw_err 0.400 std 1.297 lr 1.73e-05 kl 0.0140
+eval it 4250: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4260/32552 step 6543360 sps 2765 ret100 19.99 len100 1000 lin_err 0.233 yaw_err 0.388 std 1.297 lr 1.73e-05 kl 0.0099
+it 4270/32552 step 6558720 sps 2767 ret100 19.99 len100 1000 lin_err 0.222 yaw_err 0.412 std 1.298 lr 1.73e-05 kl 0.0089
+it 4280/32552 step 6574080 sps 2769 ret100 20.07 len100 1000 lin_err 0.268 yaw_err 0.450 std 1.299 lr 1.73e-05 kl 0.0090
+it 4290/32552 step 6589440 sps 2771 ret100 20.07 len100 1000 lin_err 0.219 yaw_err 0.440 std 1.299 lr 1.73e-05 kl 0.0051
+it 4300/32552 step 6604800 sps 2773 ret100 20.08 len100 1000 lin_err 0.208 yaw_err 0.418 std 1.300 lr 1.73e-05 kl 0.0076
+eval it 4300: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4310/32552 step 6620160 sps 2773 ret100 20.08 len100 1000 lin_err 0.213 yaw_err 0.389 std 1.300 lr 1.73e-05 kl 0.0077
+it 4320/32552 step 6635520 sps 2775 ret100 20.53 len100 1000 lin_err 0.217 yaw_err 0.426 std 1.301 lr 1.73e-05 kl 0.0122
+it 4330/32552 step 6650880 sps 2777 ret100 20.53 len100 1000 lin_err 0.243 yaw_err 0.329 std 1.301 lr 1.73e-05 kl 0.0076
+it 4340/32552 step 6666240 sps 2779 ret100 20.63 len100 1000 lin_err 0.257 yaw_err 0.474 std 1.302 lr 2.60e-05 kl 0.0076
+it 4350/32552 step 6681600 sps 2781 ret100 20.63 len100 1000 lin_err 0.261 yaw_err 0.380 std 1.303 lr 2.60e-05 kl 0.0108
+eval it 4350: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4360/32552 step 6696960 sps 2780 ret100 20.43 len100 1000 lin_err 0.187 yaw_err 0.430 std 1.304 lr 2.60e-05 kl 0.0133
+it 4370/32552 step 6712320 sps 2783 ret100 20.43 len100 1000 lin_err 0.257 yaw_err 0.474 std 1.304 lr 1.73e-05 kl 0.0073
+it 4380/32552 step 6727680 sps 2784 ret100 20.25 len100 1000 lin_err 0.267 yaw_err 0.432 std 1.305 lr 1.73e-05 kl 0.0119
+it 4390/32552 step 6743040 sps 2786 ret100 20.25 len100 1000 lin_err 0.205 yaw_err 0.291 std 1.305 lr 1.73e-05 kl 0.0122
+it 4400/32552 step 6758400 sps 2788 ret100 20.05 len100 1000 lin_err 0.218 yaw_err 0.411 std 1.306 lr 1.73e-05 kl 0.0072
+eval it 4400: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4410/32552 step 6773760 sps 2788 ret100 20.05 len100 1000 lin_err 0.218 yaw_err 0.498 std 1.306 lr 1.73e-05 kl 0.0098
+it 4420/32552 step 6789120 sps 2790 ret100 20.50 len100 1000 lin_err 0.242 yaw_err 0.449 std 1.307 lr 1.73e-05 kl 0.0085
+it 4430/32552 step 6804480 sps 2792 ret100 20.50 len100 1000 lin_err 0.222 yaw_err 0.293 std 1.308 lr 2.60e-05 kl 0.0115
+it 4440/32552 step 6819840 sps 2794 ret100 20.85 len100 1000 lin_err 0.264 yaw_err 0.485 std 1.309 lr 2.60e-05 kl 0.0105
+it 4450/32552 step 6835200 sps 2796 ret100 20.85 len100 1000 lin_err 0.234 yaw_err 0.441 std 1.310 lr 2.60e-05 kl 0.0131
+eval it 4450: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4460/32552 step 6850560 sps 2795 ret100 20.59 len100 1000 lin_err 0.248 yaw_err 0.356 std 1.311 lr 2.60e-05 kl 0.0066
+it 4470/32552 step 6865920 sps 2797 ret100 20.59 len100 1000 lin_err 0.253 yaw_err 0.491 std 1.311 lr 1.73e-05 kl 0.0093
+it 4480/32552 step 6881280 sps 2799 ret100 20.20 len100 1000 lin_err 0.238 yaw_err 0.510 std 1.312 lr 1.73e-05 kl 0.0102
+it 4490/32552 step 6896640 sps 2801 ret100 20.20 len100 1000 lin_err 0.256 yaw_err 0.423 std 1.312 lr 1.73e-05 kl 0.0069
+it 4500/32552 step 6912000 sps 2803 ret100 20.20 len100 1000 lin_err 0.221 yaw_err 0.359 std 1.313 lr 1.73e-05 kl 0.0121
+eval it 4500: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4510/32552 step 6927360 sps 2803 ret100 20.20 len100 1000 lin_err 0.222 yaw_err 0.485 std 1.313 lr 1.73e-05 kl 0.0076
+it 4520/32552 step 6942720 sps 2805 ret100 20.20 len100 1000 lin_err 0.251 yaw_err 0.481 std 1.314 lr 1.73e-05 kl 0.0099
+it 4530/32552 step 6958080 sps 2807 ret100 19.95 len100 1000 lin_err 0.229 yaw_err 0.400 std 1.315 lr 2.60e-05 kl 0.0174
+it 4540/32552 step 6973440 sps 2809 ret100 19.95 len100 1000 lin_err 0.265 yaw_err 0.426 std 1.316 lr 2.60e-05 kl 0.0092
+it 4550/32552 step 6988800 sps 2811 ret100 20.29 len100 1000 lin_err 0.216 yaw_err 0.429 std 1.316 lr 2.60e-05 kl 0.0120
+eval it 4550: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4560/32552 step 7004160 sps 2811 ret100 20.29 len100 1000 lin_err 0.290 yaw_err 0.489 std 1.317 lr 2.60e-05 kl 0.0100
+it 4570/32552 step 7019520 sps 2813 ret100 19.99 len100 1000 lin_err 0.260 yaw_err 0.403 std 1.318 lr 2.60e-05 kl 0.0161
+it 4580/32552 step 7034880 sps 2815 ret100 19.99 len100 1000 lin_err 0.231 yaw_err 0.407 std 1.319 lr 2.60e-05 kl 0.0144
+it 4590/32552 step 7050240 sps 2816 ret100 20.13 len100 1000 lin_err 0.252 yaw_err 0.409 std 1.319 lr 2.60e-05 kl 0.0135
+it 4600/32552 step 7065600 sps 2818 ret100 20.13 len100 1000 lin_err 0.217 yaw_err 0.452 std 1.320 lr 2.60e-05 kl 0.0087
+eval it 4600: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4610/32552 step 7080960 sps 2818 ret100 20.07 len100 1000 lin_err 0.232 yaw_err 0.407 std 1.321 lr 2.60e-05 kl 0.0098
+it 4620/32552 step 7096320 sps 2820 ret100 20.07 len100 1000 lin_err 0.252 yaw_err 0.550 std 1.322 lr 1.73e-05 kl 0.0143
+it 4630/32552 step 7111680 sps 2822 ret100 19.98 len100 1000 lin_err 0.240 yaw_err 0.433 std 1.323 lr 1.73e-05 kl 0.0072
+it 4640/32552 step 7127040 sps 2824 ret100 19.98 len100 1000 lin_err 0.243 yaw_err 0.451 std 1.324 lr 1.73e-05 kl 0.0134
+it 4650/32552 step 7142400 sps 2825 ret100 19.97 len100 1000 lin_err 0.213 yaw_err 0.439 std 1.324 lr 1.73e-05 kl 0.0070
+eval it 4650: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4660/32552 step 7157760 sps 2825 ret100 19.97 len100 1000 lin_err 0.220 yaw_err 0.428 std 1.325 lr 1.73e-05 kl 0.0090
+it 4670/32552 step 7173120 sps 2827 ret100 20.39 len100 1000 lin_err 0.257 yaw_err 0.314 std 1.325 lr 1.73e-05 kl 0.0092
+it 4680/32552 step 7188480 sps 2829 ret100 20.39 len100 1000 lin_err 0.268 yaw_err 0.433 std 1.326 lr 1.73e-05 kl 0.0090
+it 4690/32552 step 7203840 sps 2831 ret100 20.50 len100 1000 lin_err 0.257 yaw_err 0.498 std 1.326 lr 1.73e-05 kl 0.0100
+it 4700/32552 step 7219200 sps 2833 ret100 20.50 len100 1000 lin_err 0.188 yaw_err 0.352 std 1.327 lr 1.73e-05 kl 0.0101
+eval it 4700: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4710/32552 step 7234560 sps 2832 ret100 20.51 len100 1000 lin_err 0.226 yaw_err 0.430 std 1.328 lr 1.73e-05 kl 0.0098
+it 4720/32552 step 7249920 sps 2834 ret100 20.51 len100 1000 lin_err 0.245 yaw_err 0.429 std 1.328 lr 1.73e-05 kl 0.0085
+it 4730/32552 step 7265280 sps 2836 ret100 20.36 len100 1000 lin_err 0.258 yaw_err 0.546 std 1.329 lr 2.60e-05 kl 0.0061
+it 4740/32552 step 7280640 sps 2837 ret100 20.36 len100 1000 lin_err 0.253 yaw_err 0.469 std 1.329 lr 1.73e-05 kl 0.0067
+it 4750/32552 step 7296000 sps 2839 ret100 19.83 len100 1000 lin_err 0.297 yaw_err 0.446 std 1.330 lr 1.73e-05 kl 0.0068
+eval it 4750: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4760/32552 step 7311360 sps 2839 ret100 19.83 len100 1000 lin_err 0.221 yaw_err 0.415 std 1.330 lr 1.73e-05 kl 0.0106
+it 4770/32552 step 7326720 sps 2841 ret100 19.83 len100 1000 lin_err 0.209 yaw_err 0.424 std 1.331 lr 1.73e-05 kl 0.0117
+it 4780/32552 step 7342080 sps 2842 ret100 20.20 len100 1000 lin_err 0.238 yaw_err 0.393 std 1.332 lr 1.73e-05 kl 0.0098
+it 4790/32552 step 7357440 sps 2844 ret100 20.20 len100 1000 lin_err 0.228 yaw_err 0.361 std 1.333 lr 1.73e-05 kl 0.0079
+it 4800/32552 step 7372800 sps 2846 ret100 20.33 len100 1000 lin_err 0.252 yaw_err 0.477 std 1.333 lr 1.73e-05 kl 0.0171
+eval it 4800: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4810/32552 step 7388160 sps 2846 ret100 20.33 len100 1000 lin_err 0.280 yaw_err 0.427 std 1.334 lr 1.73e-05 kl 0.0082
+it 4820/32552 step 7403520 sps 2847 ret100 20.30 len100 1000 lin_err 0.208 yaw_err 0.372 std 1.334 lr 1.73e-05 kl 0.0095
+it 4830/32552 step 7418880 sps 2849 ret100 20.30 len100 1000 lin_err 0.210 yaw_err 0.400 std 1.335 lr 1.73e-05 kl 0.0106
+it 4840/32552 step 7434240 sps 2851 ret100 20.51 len100 1000 lin_err 0.243 yaw_err 0.432 std 1.335 lr 1.73e-05 kl 0.0056
+it 4850/32552 step 7449600 sps 2853 ret100 20.51 len100 1000 lin_err 0.238 yaw_err 0.453 std 1.336 lr 1.73e-05 kl 0.0087
+eval it 4850: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4860/32552 step 7464960 sps 2852 ret100 20.42 len100 1000 lin_err 0.296 yaw_err 0.509 std 1.337 lr 1.73e-05 kl 0.0101
+it 4870/32552 step 7480320 sps 2854 ret100 20.42 len100 1000 lin_err 0.230 yaw_err 0.544 std 1.337 lr 1.73e-05 kl 0.0141
+it 4880/32552 step 7495680 sps 2856 ret100 20.26 len100 1000 lin_err 0.236 yaw_err 0.367 std 1.338 lr 1.73e-05 kl 0.0087
+it 4890/32552 step 7511040 sps 2858 ret100 20.26 len100 1000 lin_err 0.229 yaw_err 0.401 std 1.339 lr 1.73e-05 kl 0.0067
+it 4900/32552 step 7526400 sps 2860 ret100 19.90 len100 1000 lin_err 0.206 yaw_err 0.325 std 1.339 lr 1.73e-05 kl 0.0074
+eval it 4900: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4910/32552 step 7541760 sps 2859 ret100 19.90 len100 1000 lin_err 0.238 yaw_err 0.451 std 1.340 lr 1.73e-05 kl 0.0142
+it 4920/32552 step 7557120 sps 2861 ret100 20.15 len100 1000 lin_err 0.265 yaw_err 0.496 std 1.340 lr 1.73e-05 kl 0.0074
+it 4930/32552 step 7572480 sps 2863 ret100 20.15 len100 1000 lin_err 0.259 yaw_err 0.458 std 1.341 lr 1.73e-05 kl 0.0101
+it 4940/32552 step 7587840 sps 2864 ret100 20.23 len100 1000 lin_err 0.183 yaw_err 0.362 std 1.342 lr 2.60e-05 kl 0.0042
+it 4950/32552 step 7603200 sps 2866 ret100 20.23 len100 1000 lin_err 0.284 yaw_err 0.512 std 1.343 lr 2.60e-05 kl 0.0165
+eval it 4950: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 4960/32552 step 7618560 sps 2866 ret100 20.24 len100 1000 lin_err 0.227 yaw_err 0.419 std 1.344 lr 2.60e-05 kl 0.0128
+it 4970/32552 step 7633920 sps 2868 ret100 20.24 len100 1000 lin_err 0.230 yaw_err 0.393 std 1.345 lr 2.60e-05 kl 0.0132
+it 4980/32552 step 7649280 sps 2869 ret100 20.28 len100 1000 lin_err 0.255 yaw_err 0.494 std 1.346 lr 2.60e-05 kl 0.0157
+it 4990/32552 step 7664640 sps 2871 ret100 20.28 len100 1000 lin_err 0.265 yaw_err 0.402 std 1.346 lr 1.73e-05 kl 0.0142
+it 5000/32552 step 7680000 sps 2873 ret100 20.16 len100 1000 lin_err 0.223 yaw_err 0.434 std 1.347 lr 1.73e-05 kl 0.0088
+eval it 5000: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5010/32552 step 7695360 sps 2872 ret100 20.16 len100 1000 lin_err 0.225 yaw_err 0.440 std 1.347 lr 2.60e-05 kl 0.0111
+it 5020/32552 step 7710720 sps 2874 ret100 20.16 len100 1000 lin_err 0.219 yaw_err 0.363 std 1.348 lr 2.60e-05 kl 0.0144
+it 5030/32552 step 7726080 sps 2876 ret100 20.24 len100 1000 lin_err 0.278 yaw_err 0.451 std 1.349 lr 2.60e-05 kl 0.0122
+it 5040/32552 step 7741440 sps 2877 ret100 20.24 len100 1000 lin_err 0.234 yaw_err 0.415 std 1.349 lr 1.73e-05 kl 0.0097
+it 5050/32552 step 7756800 sps 2879 ret100 19.93 len100 1000 lin_err 0.202 yaw_err 0.407 std 1.350 lr 1.73e-05 kl 0.0104
+eval it 5050: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5060/32552 step 7772160 sps 2879 ret100 19.93 len100 1000 lin_err 0.278 yaw_err 0.442 std 1.350 lr 1.73e-05 kl 0.0088
+it 5070/32552 step 7787520 sps 2880 ret100 20.22 len100 1000 lin_err 0.298 yaw_err 0.599 std 1.351 lr 1.73e-05 kl 0.0130
+it 5080/32552 step 7802880 sps 2882 ret100 20.22 len100 1000 lin_err 0.275 yaw_err 0.428 std 1.351 lr 1.73e-05 kl 0.0085
+it 5090/32552 step 7818240 sps 2884 ret100 19.60 len100 1000 lin_err 0.257 yaw_err 0.562 std 1.352 lr 1.73e-05 kl 0.0098
+it 5100/32552 step 7833600 sps 2886 ret100 19.60 len100 1000 lin_err 0.245 yaw_err 0.345 std 1.353 lr 1.73e-05 kl 0.0130
+eval it 5100: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5110/32552 step 7848960 sps 2885 ret100 19.51 len100 1000 lin_err 0.236 yaw_err 0.447 std 1.353 lr 1.73e-05 kl 0.0137
+it 5120/32552 step 7864320 sps 2887 ret100 19.51 len100 1000 lin_err 0.242 yaw_err 0.352 std 1.354 lr 1.73e-05 kl 0.0098
+it 5130/32552 step 7879680 sps 2888 ret100 19.51 len100 1000 lin_err 0.227 yaw_err 0.470 std 1.354 lr 2.60e-05 kl 0.0131
+it 5140/32552 step 7895040 sps 2890 ret100 19.51 len100 1000 lin_err 0.225 yaw_err 0.383 std 1.355 lr 1.73e-05 kl 0.0220
+it 5150/32552 step 7910400 sps 2892 ret100 20.09 len100 1000 lin_err 0.277 yaw_err 0.513 std 1.355 lr 1.73e-05 kl 0.0076
+eval it 5150: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5160/32552 step 7925760 sps 2891 ret100 20.09 len100 1000 lin_err 0.261 yaw_err 0.364 std 1.356 lr 1.73e-05 kl 0.0117
+it 5170/32552 step 7941120 sps 2893 ret100 19.89 len100 1000 lin_err 0.218 yaw_err 0.445 std 1.357 lr 1.73e-05 kl 0.0073
+it 5180/32552 step 7956480 sps 2895 ret100 19.89 len100 1000 lin_err 0.192 yaw_err 0.464 std 1.358 lr 1.73e-05 kl 0.0074
+it 5190/32552 step 7971840 sps 2896 ret100 19.86 len100 1000 lin_err 0.214 yaw_err 0.288 std 1.358 lr 1.73e-05 kl 0.0109
+it 5200/32552 step 7987200 sps 2898 ret100 19.86 len100 1000 lin_err 0.251 yaw_err 0.393 std 1.359 lr 1.73e-05 kl 0.0132
+eval it 5200: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5210/32552 step 8002560 sps 2897 ret100 19.78 len100 1000 lin_err 0.252 yaw_err 0.476 std 1.360 lr 1.73e-05 kl 0.0083
+it 5220/32552 step 8017920 sps 2899 ret100 19.78 len100 1000 lin_err 0.230 yaw_err 0.378 std 1.360 lr 1.73e-05 kl 0.0065
+it 5230/32552 step 8033280 sps 2901 ret100 20.35 len100 1000 lin_err 0.265 yaw_err 0.488 std 1.361 lr 1.73e-05 kl 0.0066
+it 5240/32552 step 8048640 sps 2902 ret100 20.35 len100 1000 lin_err 0.303 yaw_err 0.484 std 1.361 lr 1.73e-05 kl 0.0083
+it 5250/32552 step 8064000 sps 2904 ret100 20.06 len100 1000 lin_err 0.246 yaw_err 0.422 std 1.362 lr 1.73e-05 kl 0.0107
+eval it 5250: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5260/32552 step 8079360 sps 2903 ret100 20.06 len100 1000 lin_err 0.210 yaw_err 0.409 std 1.363 lr 1.73e-05 kl 0.0086
+it 5270/32552 step 8094720 sps 2905 ret100 20.06 len100 1000 lin_err 0.209 yaw_err 0.410 std 1.363 lr 1.73e-05 kl 0.0139
+it 5280/32552 step 8110080 sps 2906 ret100 20.21 len100 1000 lin_err 0.291 yaw_err 0.501 std 1.363 lr 1.73e-05 kl 0.0093
+it 5290/32552 step 8125440 sps 2908 ret100 20.21 len100 1000 lin_err 0.290 yaw_err 0.532 std 1.365 lr 2.60e-05 kl 0.0151
+it 5300/32552 step 8140800 sps 2910 ret100 19.67 len100 1000 lin_err 0.234 yaw_err 0.455 std 1.365 lr 2.60e-05 kl 0.0140
+eval it 5300: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5310/32552 step 8156160 sps 2909 ret100 19.67 len100 1000 lin_err 0.239 yaw_err 0.422 std 1.366 lr 2.60e-05 kl 0.0136
+it 5320/32552 step 8171520 sps 2911 ret100 19.91 len100 1000 lin_err 0.212 yaw_err 0.379 std 1.367 lr 2.60e-05 kl 0.0073
+it 5330/32552 step 8186880 sps 2912 ret100 19.91 len100 1000 lin_err 0.215 yaw_err 0.527 std 1.368 lr 1.73e-05 kl 0.0113
+it 5340/32552 step 8202240 sps 2914 ret100 20.00 len100 1000 lin_err 0.238 yaw_err 0.437 std 1.368 lr 1.73e-05 kl 0.0086
+it 5350/32552 step 8217600 sps 2915 ret100 20.00 len100 1000 lin_err 0.227 yaw_err 0.319 std 1.369 lr 1.73e-05 kl 0.0093
+eval it 5350: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5360/32552 step 8232960 sps 2915 ret100 20.32 len100 1000 lin_err 0.245 yaw_err 0.418 std 1.369 lr 2.60e-05 kl 0.0172
+it 5370/32552 step 8248320 sps 2916 ret100 20.32 len100 1000 lin_err 0.264 yaw_err 0.441 std 1.370 lr 1.73e-05 kl 0.0140
+it 5380/32552 step 8263680 sps 2918 ret100 20.32 len100 1000 lin_err 0.233 yaw_err 0.484 std 1.371 lr 1.73e-05 kl 0.0076
+it 5390/32552 step 8279040 sps 2920 ret100 20.32 len100 1000 lin_err 0.265 yaw_err 0.446 std 1.372 lr 1.73e-05 kl 0.0083
+it 5400/32552 step 8294400 sps 2921 ret100 20.20 len100 1000 lin_err 0.258 yaw_err 0.518 std 1.372 lr 2.60e-05 kl 0.0113
+eval it 5400: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5410/32552 step 8309760 sps 2921 ret100 20.20 len100 1000 lin_err 0.231 yaw_err 0.306 std 1.373 lr 2.60e-05 kl 0.0098
+it 5420/32552 step 8325120 sps 2922 ret100 19.91 len100 1000 lin_err 0.233 yaw_err 0.501 std 1.374 lr 2.60e-05 kl 0.0074
+it 5430/32552 step 8340480 sps 2924 ret100 19.91 len100 1000 lin_err 0.225 yaw_err 0.425 std 1.375 lr 2.60e-05 kl 0.0147
+it 5440/32552 step 8355840 sps 2925 ret100 20.01 len100 1000 lin_err 0.286 yaw_err 0.419 std 1.376 lr 2.60e-05 kl 0.0109
+it 5450/32552 step 8371200 sps 2926 ret100 20.01 len100 1000 lin_err 0.244 yaw_err 0.387 std 1.377 lr 2.60e-05 kl 0.0069
+eval it 5450: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5460/32552 step 8386560 sps 2926 ret100 20.22 len100 1000 lin_err 0.227 yaw_err 0.446 std 1.378 lr 2.60e-05 kl 0.0087
+it 5470/32552 step 8401920 sps 2927 ret100 20.22 len100 1000 lin_err 0.189 yaw_err 0.394 std 1.379 lr 2.60e-05 kl 0.0146
+it 5480/32552 step 8417280 sps 2929 ret100 20.63 len100 1000 lin_err 0.249 yaw_err 0.451 std 1.380 lr 2.60e-05 kl 0.0085
+it 5490/32552 step 8432640 sps 2931 ret100 20.63 len100 1000 lin_err 0.230 yaw_err 0.428 std 1.381 lr 2.60e-05 kl 0.0180
+it 5500/32552 step 8448000 sps 2932 ret100 20.81 len100 1000 lin_err 0.195 yaw_err 0.421 std 1.382 lr 1.73e-05 kl 0.0129
+eval it 5500: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5510/32552 step 8463360 sps 2931 ret100 20.81 len100 1000 lin_err 0.245 yaw_err 0.377 std 1.382 lr 1.73e-05 kl 0.0088
+it 5520/32552 step 8478720 sps 2933 ret100 20.81 len100 1000 lin_err 0.225 yaw_err 0.536 std 1.383 lr 1.73e-05 kl 0.0092
+it 5530/32552 step 8494080 sps 2935 ret100 20.71 len100 1000 lin_err 0.272 yaw_err 0.446 std 1.383 lr 1.73e-05 kl 0.0095
+it 5540/32552 step 8509440 sps 2936 ret100 20.71 len100 1000 lin_err 0.236 yaw_err 0.492 std 1.384 lr 1.73e-05 kl 0.0059
+it 5550/32552 step 8524800 sps 2937 ret100 20.09 len100 1000 lin_err 0.277 yaw_err 0.464 std 1.385 lr 1.73e-05 kl 0.0116
+eval it 5550: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5560/32552 step 8540160 sps 2937 ret100 20.09 len100 1000 lin_err 0.233 yaw_err 0.477 std 1.386 lr 1.73e-05 kl 0.0104
+it 5570/32552 step 8555520 sps 2938 ret100 19.78 len100 1000 lin_err 0.274 yaw_err 0.485 std 1.386 lr 1.73e-05 kl 0.0119
+it 5580/32552 step 8570880 sps 2940 ret100 19.78 len100 1000 lin_err 0.222 yaw_err 0.372 std 1.387 lr 2.60e-05 kl 0.0173
+it 5590/32552 step 8586240 sps 2941 ret100 19.82 len100 1000 lin_err 0.230 yaw_err 0.303 std 1.388 lr 2.60e-05 kl 0.0156
+it 5600/32552 step 8601600 sps 2943 ret100 19.82 len100 1000 lin_err 0.211 yaw_err 0.414 std 1.389 lr 2.60e-05 kl 0.0156
+eval it 5600: return 18.46 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5610/32552 step 8616960 sps 2942 ret100 20.45 len100 1000 lin_err 0.250 yaw_err 0.467 std 1.389 lr 2.60e-05 kl 0.0098
+it 5620/32552 step 8632320 sps 2944 ret100 20.45 len100 1000 lin_err 0.233 yaw_err 0.459 std 1.391 lr 2.60e-05 kl 0.0118
+it 5630/32552 step 8647680 sps 2945 ret100 20.65 len100 1000 lin_err 0.206 yaw_err 0.441 std 1.392 lr 2.60e-05 kl 0.0118
+it 5640/32552 step 8663040 sps 2947 ret100 20.65 len100 1000 lin_err 0.150 yaw_err 0.325 std 1.393 lr 2.60e-05 kl 0.0084
+it 5650/32552 step 8678400 sps 2948 ret100 21.26 len100 1000 lin_err 0.268 yaw_err 0.454 std 1.393 lr 2.60e-05 kl 0.0066
+eval it 5650: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5660/32552 step 8693760 sps 2948 ret100 21.26 len100 1000 lin_err 0.254 yaw_err 0.504 std 1.394 lr 2.60e-05 kl 0.0106
+it 5670/32552 step 8709120 sps 2949 ret100 20.81 len100 1000 lin_err 0.255 yaw_err 0.449 std 1.394 lr 1.73e-05 kl 0.0062
+it 5680/32552 step 8724480 sps 2950 ret100 20.81 len100 1000 lin_err 0.232 yaw_err 0.409 std 1.395 lr 1.73e-05 kl 0.0098
+it 5690/32552 step 8739840 sps 2952 ret100 20.49 len100 1000 lin_err 0.244 yaw_err 0.398 std 1.396 lr 1.73e-05 kl 0.0077
+it 5700/32552 step 8755200 sps 2953 ret100 20.49 len100 1000 lin_err 0.225 yaw_err 0.412 std 1.396 lr 1.73e-05 kl 0.0083
+eval it 5700: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5710/32552 step 8770560 sps 2953 ret100 20.00 len100 1000 lin_err 0.185 yaw_err 0.368 std 1.397 lr 1.73e-05 kl 0.0053
+it 5720/32552 step 8785920 sps 2954 ret100 20.00 len100 1000 lin_err 0.234 yaw_err 0.425 std 1.397 lr 1.73e-05 kl 0.0091
+it 5730/32552 step 8801280 sps 2956 ret100 20.61 len100 1000 lin_err 0.250 yaw_err 0.448 std 1.398 lr 1.73e-05 kl 0.0083
+it 5740/32552 step 8816640 sps 2957 ret100 20.61 len100 1000 lin_err 0.283 yaw_err 0.454 std 1.399 lr 2.60e-05 kl 0.0077
+it 5750/32552 step 8832000 sps 2958 ret100 20.62 len100 1000 lin_err 0.228 yaw_err 0.497 std 1.400 lr 2.60e-05 kl 0.0099
+eval it 5750: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5760/32552 step 8847360 sps 2958 ret100 20.62 len100 1000 lin_err 0.196 yaw_err 0.296 std 1.401 lr 2.60e-05 kl 0.0127
+it 5770/32552 step 8862720 sps 2959 ret100 20.62 len100 1000 lin_err 0.206 yaw_err 0.399 std 1.401 lr 2.60e-05 kl 0.0073
+it 5780/32552 step 8878080 sps 2961 ret100 20.88 len100 1000 lin_err 0.261 yaw_err 0.407 std 1.402 lr 2.60e-05 kl 0.0128
+it 5790/32552 step 8893440 sps 2962 ret100 20.88 len100 1000 lin_err 0.202 yaw_err 0.468 std 1.403 lr 2.60e-05 kl 0.0069
+it 5800/32552 step 8908800 sps 2963 ret100 20.50 len100 1000 lin_err 0.258 yaw_err 0.507 std 1.404 lr 2.60e-05 kl 0.0136
+eval it 5800: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5810/32552 step 8924160 sps 2963 ret100 20.50 len100 1000 lin_err 0.249 yaw_err 0.468 std 1.404 lr 1.73e-05 kl 0.0203
+it 5820/32552 step 8939520 sps 2964 ret100 20.66 len100 1000 lin_err 0.243 yaw_err 0.492 std 1.405 lr 2.60e-05 kl 0.0089
+it 5830/32552 step 8954880 sps 2966 ret100 20.66 len100 1000 lin_err 0.201 yaw_err 0.372 std 1.406 lr 2.60e-05 kl 0.0075
+it 5840/32552 step 8970240 sps 2967 ret100 20.29 len100 1000 lin_err 0.225 yaw_err 0.444 std 1.407 lr 2.60e-05 kl 0.0103
+it 5850/32552 step 8985600 sps 2968 ret100 20.29 len100 1000 lin_err 0.259 yaw_err 0.401 std 1.408 lr 1.73e-05 kl 0.0101
+eval it 5850: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5860/32552 step 9000960 sps 2968 ret100 20.26 len100 1000 lin_err 0.192 yaw_err 0.396 std 1.408 lr 2.60e-05 kl 0.0139
+it 5870/32552 step 9016320 sps 2969 ret100 20.26 len100 1000 lin_err 0.232 yaw_err 0.434 std 1.410 lr 2.60e-05 kl 0.0117
+it 5880/32552 step 9031680 sps 2971 ret100 20.58 len100 1000 lin_err 0.249 yaw_err 0.464 std 1.410 lr 2.60e-05 kl 0.0085
+it 5890/32552 step 9047040 sps 2972 ret100 20.58 len100 1000 lin_err 0.243 yaw_err 0.388 std 1.411 lr 2.60e-05 kl 0.0147
+it 5900/32552 step 9062400 sps 2974 ret100 20.60 len100 1000 lin_err 0.256 yaw_err 0.434 std 1.411 lr 2.60e-05 kl 0.0084
+eval it 5900: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5910/32552 step 9077760 sps 2973 ret100 20.60 len100 1000 lin_err 0.238 yaw_err 0.461 std 1.412 lr 2.60e-05 kl 0.0073
+it 5920/32552 step 9093120 sps 2974 ret100 20.57 len100 1000 lin_err 0.274 yaw_err 0.435 std 1.413 lr 2.60e-05 kl 0.0093
+it 5930/32552 step 9108480 sps 2976 ret100 20.57 len100 1000 lin_err 0.220 yaw_err 0.416 std 1.414 lr 2.60e-05 kl 0.0106
+it 5940/32552 step 9123840 sps 2976 ret100 20.25 len100 1000 lin_err 0.276 yaw_err 0.459 std 1.415 lr 2.60e-05 kl 0.0090
+it 5950/32552 step 9139200 sps 2977 ret100 20.25 len100 1000 lin_err 0.245 yaw_err 0.538 std 1.416 lr 2.60e-05 kl 0.0138
+eval it 5950: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 5960/32552 step 9154560 sps 2976 ret100 20.04 len100 1000 lin_err 0.235 yaw_err 0.495 std 1.416 lr 2.60e-05 kl 0.0100
+it 5970/32552 step 9169920 sps 2977 ret100 20.04 len100 1000 lin_err 0.205 yaw_err 0.379 std 1.417 lr 2.60e-05 kl 0.0068
+it 5980/32552 step 9185280 sps 2978 ret100 19.99 len100 1000 lin_err 0.244 yaw_err 0.506 std 1.418 lr 2.60e-05 kl 0.0088
+it 5990/32552 step 9200640 sps 2979 ret100 19.99 len100 1000 lin_err 0.229 yaw_err 0.388 std 1.419 lr 2.60e-05 kl 0.0090
+it 6000/32552 step 9216000 sps 2980 ret100 19.98 len100 1000 lin_err 0.253 yaw_err 0.396 std 1.420 lr 1.16e-05 kl 0.0071
+eval it 6000: return 18.45 len 1000 fall 0.00 lin_err 0.279 yaw_err 0.490
+it 6010/32552 step 9231360 sps 2979 ret100 19.98 len100 1000 lin_err 0.280 yaw_err 0.385 std 1.420 lr 1.73e-05 kl 0.0077
+Process Worker<AsyncVectorEnv>-2:
+Process Worker<AsyncVectorEnv>-14:
+Process Worker<AsyncVectorEnv>-1:
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+Process Worker<AsyncVectorEnv>-22:
+Process Worker<AsyncVectorEnv>-8:
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+BrokenPipeError: [Errno 32] Broken pipe
+Process Worker<AsyncVectorEnv>-15:
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process Worker<AsyncVectorEnv>-11:
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process Worker<AsyncVectorEnv>-3:
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-7:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process Worker<AsyncVectorEnv>-24:
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process Worker<AsyncVectorEnv>-21:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-5:
+Process Worker<AsyncVectorEnv>-25:
+Process Worker<AsyncVectorEnv>-0:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-12:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-19:
+Process Worker<AsyncVectorEnv>-31:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-13:
+Process Worker<AsyncVectorEnv>-9:
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-30:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+Process Worker<AsyncVectorEnv>-29:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-4:
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process Worker<AsyncVectorEnv>-6:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-28:
+Process Worker<AsyncVectorEnv>-18:
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-23:
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-10:
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-20:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-17:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Process Worker<AsyncVectorEnv>-27:
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process Worker<AsyncVectorEnv>-16:
+Process Worker<AsyncVectorEnv>-26:
+Traceback (most recent call last):
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 843, in _async_worker
+    command, data = pipe.recv()
+                    ^^^^^^^^^^^
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/afolabiadekanle/repos/hexapod-cad/.venv/lib/python3.12/site-packages/gymnasium/vector/async_vector_env.py", line 974, in _async_worker
+    pipe.send((None, False))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 3 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

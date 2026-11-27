@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 4 · One rollout step</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body>
+<div class="eyebrow">Hexapod PPO · Lesson 4 · about 5 minutes</div>
+<h1>One rollout step</h1>
+<p class="lead">Follow one moment of experience from the current observation to the next observation. This is the data collection half of PPO.</p>
+
+<div class="card"><div class="flow"><span>current observation</span><b>→</b><span>actor chooses action</span><b>→</b><span>simulator steps</span><b>→</b><span>reward + next observation</span></div></div>
+
+<h2>What this project actually does</h2>
+<p>At the start of a loop iteration, <code>next_obs</code> is the current observation for every environment. The agent uses it to sample an action and estimate the current state's value. The vector environment then applies those actions and returns the results. <a href="../../sim/train_ppo.py">See the training code</a>; Gymnasium documents the <a href="https://gymnasium.farama.org/main/api/vector/async_vector_env/">batched step result</a>.</p>
+<pre><code>obs[step] = next_obs
+dones[step] = next_done
+
+with torch.no_grad():
+    action, logprob, _, value = agent.get_action_and_value(next_obs)
+    values[step] = value.flatten()
+actions[step] = action
+logprobs[step] = logprob
+
+nobs, reward, term, trunc, infos = envs.step(action.cpu().numpy())
+...
+rewards[step] = torch.as_tensor(reward, device=device)
+next_obs = torch.as_tensor(nobs, device=device)
+next_done = torch.as_tensor(done, dtype=torch.float32, device=device)</code></pre>
+
+<p>Notice the time boundary: <code>obs[step]</code> saves the observation <em>before</em> the action. <code>nobs</code> comes back <em>after</em> the simulator applies it, then becomes <code>next_obs</code> for the following loop iteration. The saved action, log probability, value estimate, and reward all belong to that same transition. The reward may be adjusted for a time limit truncation before it is stored; we will handle that detail separately.</p>
+
+<div class="card"><strong>One environment, step 7:</strong> save observation 7 → choose action 7 → step the robot → receive reward 7 and observation 8 → use observation 8 at the next iteration. With 32 environments, this happens for 32 robots at once.</div>
+
+<p class="aside"><code>torch.no_grad()</code> keeps this experience collection from recording a gradient graph. It does not freeze the network forever; parameter changes happen later during the PPO update. <a href="https://docs.pytorch.org/docs/stable/generated/torch.no_grad">PyTorch reference</a>.</p>
+
+<h2>Check your understanding</h2>
+<p>If the simulator returns <code>nobs</code> at step 7, which action produced it?</p>
+<details><summary>Show answer</summary><p><code>action</code> chosen from the observation saved in <code>obs[7]</code>. That action is stored in <code>actions[7]</code>; <code>nobs</code> becomes the observation used at step 8.</p></details>
+<p>Now imagine environment 4 finishes at step 7 and resets automatically. Does the <code>next_obs</code> used at step 8 describe the finished episode or the fresh episode? Explain your prediction to me; we will connect it to the reset behavior next.</p>
+
+<nav><a href="../reference/rollout-transition.html">Quick reference: one transition</a> · <a href="https://gymnasium.farama.org/main/api/vector/autoreset/">Primary reading: Gymnasium autoreset modes</a> · Ask me about any line or term that feels unclear.</nav>
+</body></html>

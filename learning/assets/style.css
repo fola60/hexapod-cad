@@ -1,0 +1,22 @@
+:root { color-scheme: light; font-family: ui-serif, Georgia, serif; background: #f7f5ef; color: #20241f; }
+* { box-sizing: border-box; }
+body { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.3rem 5rem; line-height: 1.55; }
+h1, h2 { line-height: 1.15; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); margin: .4rem 0 1rem; }
+h2 { font-size: 1.35rem; margin-top: 2.2rem; }
+p, li { font-size: 1.07rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; color: #667564; font: 700 .78rem ui-sans-serif, system-ui, sans-serif; }
+.lead { font-size: 1.3rem; color: #405044; }
+a { color: #12634e; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+code { font-size: .9em; }
+pre { padding: 1rem 1.2rem; overflow-x: auto; background: #202a26; color: #eff7ef; border-radius: .6rem; line-height: 1.55; }
+.card { padding: 1.2rem 1.4rem; background: white; border: 1px solid #dce3d8; border-radius: .65rem; margin: 1.4rem 0; }
+.flow { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; font: 600 .95rem ui-sans-serif, system-ui, sans-serif; }
+.flow span { padding: .5rem .7rem; background: #e5eee5; border-radius: .4rem; }
+.flow b { color: #67766a; }
+.aside { border-left: 3px solid #85a994; padding-left: 1rem; color: #435347; }
+details { margin: 1rem 0; padding: .8rem 1rem; background: #eaf0e8; border-radius: .5rem; }
+summary { cursor: pointer; font-weight: 700; }
+nav { margin-top: 2.5rem; border-top: 1px solid #cad7ca; padding-top: 1rem; }
+@media print { body { max-width: none; padding: 0; } pre { color: #111; background: #eee; } details { background: white; } }

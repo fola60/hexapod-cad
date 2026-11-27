@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rollout transition · Quick reference</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<div class="eyebrow">Hexapod PPO · quick reference</div><h1>One rollout transition</h1>
+<p>For environment <code>i</code> and time <code>t</code>:</p>
+<div class="card"><div class="flow"><span>obs[t,i]</span><b>→</b><span>actions[t,i]</span><b>→</b><span>env.step</span><b>→</b><span>rewards[t,i]</span><b>+</b><span>next_obs[i]</span></div></div>
+<p><code>values[t,i]</code> is the critic's estimate at <code>obs[t,i]</code>. <code>logprobs[t,i]</code> records how likely the selected action was under the policy that collected it. <code>dones[t,i]</code> records whether the preceding transition ended an episode; <code>next_done</code> is updated from the current step's result.</p>
+<p>With <code>T=48</code> and <code>N=32</code>, collection yields 1,536 transitions before the PPO update. A <code>SAME_STEP</code> autoreset can make the returned <code>next_obs</code> a fresh episode's initial observation; the final observation is carried separately in <code>infos["final_obs"]</code>. <a href="https://gymnasium.farama.org/main/api/vector/autoreset/">Gymnasium autoreset reference</a>.</p>
+<nav><a href="../lessons/0004-one-rollout-step.html">Return to lesson 4</a> · <a href="../../sim/train_ppo.py">Project training code</a></nav>
+</body></html>

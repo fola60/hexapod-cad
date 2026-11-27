@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Environment step · Quick reference</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<div class="eyebrow">Hexapod PPO · quick reference</div><h1>Environment step</h1>
+<div class="card"><div class="flow"><span>clip action</span><b>→</b><span>choose delayed action</span><b>→</b><span>set joint targets</span><b>→</b><span>run physics</span><b>→</b><span>measure result</span></div></div>
+<p><code>target = clip(default_joint_angle + 0.25 × applied_action, joint_limits)</code> with the default crab configuration. Action components are clipped to <code>[-1, 1]</code>. Position actuators pursue these targets; targets are not instantaneous positions.</p>
+<p>One policy step is <code>0.02 s</code> = ten MuJoCo steps of <code>0.002 s</code>. Afterward, the environment returns <code>(observation, reward, terminated, truncated, info)</code>.</p>
+<p><code>terminated</code>: fall condition (base contact, excessive tilt, too little height, or invalid joint state). <code>truncated</code>: 20-second time limit if no fall. <code>info</code>: per-term reward diagnostics and tracking errors. See <a href="https://gymnasium.farama.org/main/api/env/">Gymnasium’s Env API</a> and <a href="../../sim/hexapod_env.py">project implementation</a>.</p>
+<nav><a href="../lessons/0005-what-the-environment-does.html">Return to lesson 5</a></nav>
+</body></html>

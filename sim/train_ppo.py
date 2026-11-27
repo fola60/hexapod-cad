@@ -286,14 +286,31 @@ def read_init_checkpoint(args):
     return ckpt
 
 
+def widen_first_layers(state, insert_at):
+    """Insert one zero input column at insert_at in the first Linear layer of the actor and the critic."""
+    state = {k: v.clone() for k, v in state.items()}
+    for key in ("actor_mean.0.weight", "critic.0.weight"):
+        w = state[key]
+        state[key] = torch.cat([w[:, :insert_at], torch.zeros(w.shape[0], 1, dtype=w.dtype), w[:, insert_at:]], dim=1)
+    return state
+
+
 def apply_init_checkpoint(ckpt, agent, optimizer, args, obs_dim, actor_obs_dim, action_dim):
     lr = args.learning_rate
     if ckpt is None:
         return lr
     dims = (ckpt["obs_dim"], ckpt["actor_obs_dim"], ckpt["action_dim"])
-    if dims != (obs_dim, actor_obs_dim, action_dim):
+    state = ckpt["agent"]
+    if dims == (obs_dim - 1, actor_obs_dim - 1, action_dim):
+        # the env gained one command input (body height, obs index 9, right after vx/vy/yaw): add a zero-weight
+        # input column to the first layer of actor and critic, so the loaded policy behaves exactly as before
+        state = widen_first_layers(state, insert_at=9)
+        print(f"{args.init_checkpoint} has no height command input: added it with zero weights", flush=True)
+        if args.init_optimizer:
+            raise ValueError("--init-optimizer can't be used when the checkpoint gains an input; run without it")
+    elif dims != (obs_dim, actor_obs_dim, action_dim):
         raise ValueError(f"checkpoint dims (obs, actor obs, action) {dims} do not match env {(obs_dim, actor_obs_dim, action_dim)}")
-    agent.load_state_dict(ckpt["agent"])
+    agent.load_state_dict(state)
     if args.init_optimizer:
         if ckpt.get("optimizer") is None:
             raise ValueError(f"{args.init_checkpoint} has no optimizer state; run without --init-optimizer")

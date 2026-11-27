@@ -1,13 +1,6 @@
 """
 Generate a simple MuJoCo model of the Crab FYP hexapod.
 
-Every size and mass is a named number below, like the Fusion parameters.
-Change a number, re-run this script, and crab.xml is rebuilt.
-
-    python gen_crab.py          -> writes crab.xml next to this file
-
-Frames: x = forward, y = left, z = up. Lengths in mm here, written to
-the XML in metres. Angles in degrees here, radians in the XML.
 """
 import math
 from pathlib import Path
