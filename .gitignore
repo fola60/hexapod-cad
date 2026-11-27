@@ -3,5 +3,3 @@ __pycache__/
 .DS_Store
 MUJOCO_LOG.TXT
 .venv/
-runs/
-*.pt
