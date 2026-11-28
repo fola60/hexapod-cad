@@ -49,6 +49,7 @@ class State(NamedTuple):
     last_dof_vel: jax.Array
     air_time: jax.Array
     last_contacts: jax.Array
+    stance_time: jax.Array
 
 
 class MJXHexapodEnv:
@@ -98,6 +99,7 @@ class MJXHexapodEnv:
         self.foot_ids = jnp.asarray(cpu.foot_ids)
         self.foot_body = jnp.asarray(m.geom_bodyid[cpu.foot_ids])
         self.foot_root = jnp.asarray(m.body_rootid[m.geom_bodyid[cpu.foot_ids]])
+        self.foot_r = jnp.asarray(cpu.foot_r, dtype=jnp.float32)
         self.geom_base = jnp.asarray(cpu.geom_base)
         self.geom_nonfoot = jnp.asarray(cpu.geom_nonfoot)
         self.fric_ids = jnp.asarray(np.concatenate([[cpu.floor_id], cpu.foot_ids]))
@@ -222,6 +224,7 @@ class MJXHexapodEnv:
             "base_contact": jnp.any(touching & self.geom_base),
             "n_collisions": jnp.sum(touching & self.geom_nonfoot).astype(jnp.float32),
             "foot_slip": jnp.sum((v_foot[:, 0] ** 2 + v_foot[:, 1] ** 2) * foot_contact),
+            "foot_height": d.geom_xpos[self.foot_ids, 2] - self.foot_r - self.floor_z,
             "actuator_force": d.actuator_force,
         }
 
@@ -283,6 +286,7 @@ class MJXHexapodEnv:
             last_dof_vel=jnp.zeros(self.nu, dtype=jnp.float32),
             air_time=jnp.zeros(self.n_feet, dtype=jnp.float32),
             last_contacts=jnp.zeros(self.n_feet, dtype=bool),
+            stance_time=jnp.zeros(self.n_feet, dtype=jnp.float32),
         )
         meas = self._measure(d)
         obs = self._obs(meas, command, state.last_action, p.friction, k[5])
@@ -306,6 +310,10 @@ class MJXHexapodEnv:
         air = jnp.sum((air_time - rc["feet_air_time_target"]) * first_contact)
         air = jnp.where(jnp.linalg.norm(cmd[:2]) > rc["feet_air_time_min_cmd"], air, 0.0)
         air_time = air_time * (~contact_filt)
+        low = meas["foot_height"] < rc.get("feet_lift_min", 0.01)   # time since the foot last lifted clear
+        stance_time = (s.stance_time + self.dt) * low
+        moving = (jnp.linalg.norm(cmd[:2]) > rc["feet_air_time_min_cmd"]) | (jnp.abs(cmd[2]) >= 0.1)
+        stance = jnp.where(moving, jnp.sum((stance_time > rc.get("feet_stance_time_max", 0.5)).astype(jnp.float32)), 0.0)
 
         q = meas["dof_pos"]
         raw = {
@@ -323,9 +331,13 @@ class MJXHexapodEnv:
             "dof_pos_limits": jnp.sum(jnp.clip(self.soft_lo - q, 0.0, None) + jnp.clip(q - self.soft_hi, 0.0, None)),
             "tracking_height": (jnp.exp(-(meas["height"] - cmd[3]) ** 2 / rc.get("tracking_sigma_height", 0.0004))
                                 if self.has_height else jnp.float32(0.0)),
+            "feet_stance_time": stance,
+            "feet_swing_height": jnp.where(
+                (jnp.linalg.norm(cmd[:2]) > rc["feet_air_time_min_cmd"]) | (jnp.abs(cmd[2]) >= 0.1),
+                jnp.sum((meas["foot_height"] - rc.get("feet_swing_height_target", 0.03)) ** 2 * (~contact)), 0.0),
         }
         terms = jnp.stack([raw[k] for k in REWARD_TERMS]) * self.weights * self.dt
-        return terms, jnp.sqrt(lin_err2), jnp.abs(yaw_err), air_time, contact
+        return terms, jnp.sqrt(lin_err2), jnp.abs(yaw_err), air_time, contact, stance_time
 
     def _step_one(self, s, action):
         p = s.params
@@ -350,7 +362,7 @@ class MJXHexapodEnv:
         step_count = s.step_count + 1
         meas = self._measure(d)
 
-        terms, lin_err, yaw_err, air_time, contacts = self._rewards(s, meas, a)
+        terms, lin_err, yaw_err, air_time, contacts, stance_time = self._rewards(s, meas, a)
         terms = jnp.where(jnp.all(jnp.isfinite(terms)), terms, 0.0)
         reward = jnp.sum(terms)
         if self.cfg["rewards"]["only_positive_rewards"]:
@@ -387,6 +399,7 @@ class MJXHexapodEnv:
             last_dof_vel=meas["dof_vel"],
             air_time=air_time,
             last_contacts=contacts,
+            stance_time=stance_time,
         )
         info = jnp.concatenate([terms, jnp.stack([term_rew, lin_err, yaw_err])]).astype(jnp.float32)
 

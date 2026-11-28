@@ -22,6 +22,8 @@ REWARD_TERMS = (
     "foot_slip",
     "dof_pos_limits",
     "tracking_height",
+    "feet_swing_height",
+    "feet_stance_time",
 )
 INFO_KEYS = tuple(f"rew_{k}" for k in REWARD_TERMS) + ("rew_termination", "lin_vel_error", "yaw_error")
 
@@ -88,6 +90,7 @@ class HexapodEnv(gym.Env):
         self.floor_id = m.geom(rc["floor_geom"]).id
         self.foot_ids = np.array([m.geom(n).id for n in rc["foot_geoms"]], dtype=int)
         self.n_feet = len(self.foot_ids)
+        self.foot_r = m.geom_size[self.foot_ids, 0].copy()   # foot sphere radius
         root = m.body_rootid[self.base_id]
         robot_geom = np.array([m.body_rootid[m.geom_bodyid[g]] == root for g in range(m.ngeom)])
         self.geom_foot = np.full(m.ngeom, -1, dtype=int)
@@ -184,6 +187,7 @@ class HexapodEnv(gym.Env):
         self.action_buf = deque([np.zeros(self.nu) for _ in range(delay + 1)], maxlen=delay + 1)
         self.last_dof_vel = np.zeros(self.nu)
         self.feet_air_time = np.zeros(self.n_feet)
+        self.feet_stance_time = np.zeros(self.n_feet)
         self.last_contacts = np.zeros(self.n_feet, dtype=bool)
         self.foot_contact = np.zeros(self.n_feet, dtype=bool)
         self.next_push = np.inf
@@ -287,6 +291,13 @@ class HexapodEnv(gym.Env):
         self.base_contact = bool(np.any(touching & self.geom_base))
         self.n_collisions = int(np.sum(touching & self.geom_nonfoot))
 
+    def _swing_height_term(self, cmd, rc):
+        """Squared distance of each airborne foot from the target swing height, summed (only while commanded to move)."""
+        if np.linalg.norm(cmd[:2]) <= rc["feet_air_time_min_cmd"] and abs(cmd[2]) < 0.1:
+            return 0.0
+        h = self.data.geom_xpos[self.foot_ids, 2] - self.foot_r - self.floor_z
+        return float(np.sum((h - rc.get("feet_swing_height_target", 0.03)) ** 2 * (~self.foot_contact)))
+
     def _foot_speed_xy2(self):
         out = np.zeros(self.n_feet)
         res = np.zeros(6)
@@ -340,6 +351,12 @@ class HexapodEnv(gym.Env):
         if np.linalg.norm(cmd[:2]) <= rc["feet_air_time_min_cmd"]:
             air = 0.0
         self.feet_air_time *= ~contact_filt
+        # "stance" = time since the foot last lifted clear (>= feet_lift_min), so 1-4 mm shuffles don't reset it
+        h_foot = self.data.geom_xpos[self.foot_ids, 2] - self.foot_r - self.floor_z
+        low = h_foot < rc.get("feet_lift_min", 0.01)
+        self.feet_stance_time = (self.feet_stance_time + self.dt) * low
+        moving = np.linalg.norm(cmd[:2]) > rc["feet_air_time_min_cmd"] or abs(cmd[2]) >= 0.1
+        stance = float(np.sum(self.feet_stance_time > rc.get("feet_stance_time_max", 0.5))) if moving else 0.0   # feet stuck down
         self.last_contacts = contact.copy()
 
         q = self.dof_pos
@@ -358,6 +375,8 @@ class HexapodEnv(gym.Env):
             "dof_pos_limits": float(np.sum(np.clip(self.soft_lo - q, 0.0, None) + np.clip(q - self.soft_hi, 0.0, None))),
             "tracking_height": (np.exp(-(self.base_height - cmd[3]) ** 2 / rc.get("tracking_sigma_height", 0.0004))
                                 if self.has_height else 0.0),
+            "feet_swing_height": self._swing_height_term(cmd, rc),
+            "feet_stance_time": stance,
         }
         terms = {k: float(raw[k]) * self.weights[k] * self.dt for k in REWARD_TERMS}
         return terms, np.sqrt(lin_err2), abs(yaw_err)
