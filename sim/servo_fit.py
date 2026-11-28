@@ -10,13 +10,13 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from hexapod_env import HexapodEnv
+from hexapod_env import HexapodEnv, servo_profile_step
 
 SIM_DIR = Path(__file__).resolve().parent
 JOINTS = [f"{l}_{j}" for l in ("FL", "ML", "RL", "FR", "MR", "RR") for j in ("hip", "femur", "tibia")]
 
 
-def simulate_step(env, k, kp, kv, delay_steps, step_rad=np.radians(10), hold_s=1.5, settle_s=1.0):
+def simulate_step(env, k, kp, kv, delay_steps, step_rad=np.radians(10), hold_s=1.5, settle_s=1.0, prof=None):
     """Base held in the air; joint k steps +step, back, like policy_bridge --step-test. Returns (t, target, q) at 50 Hz."""
     m, d = env.model, env.data
     m.actuator_gainprm[:, 0] = kp
@@ -30,17 +30,33 @@ def simulate_step(env, k, kp, kv, delay_steps, step_rad=np.radians(10), hold_s=1
     sent = env.default_q.copy()
     queue = [sent.copy()] * (delay_steps + 1)
     rows = []
+    px, pv = env.default_q.copy(), np.zeros(env.nu)
     for i, off in enumerate(plan):
         tgt = env.default_q.copy(); tgt[k] += off
         queue.append(tgt); applied = queue.pop(0)
-        d.ctrl[:] = np.clip(applied, env.q_lo, env.q_hi)
+        tgt_c = np.clip(applied, env.q_lo, env.q_hi)
+        d.ctrl[:] = tgt_c
         for _ in range(env.decimation):
+            if prof is not None:                         # (max_acc, max_vel): STS-style motion profile
+                px, pv = servo_profile_step(px, pv, tgt_c, prof[0], prof[1], env.phys_dt)
+                d.ctrl[:] = px
             d.qpos[env.root_qadr:env.root_qadr + 7] = root_q
             d.qvel[env.root_vadr:env.root_vadr + 6] = 0
             mujoco.mj_step(m, d)
         rows.append((i * env.dt, tgt[k], d.qpos[env.qadr[k]]))   # q sampled one step after sending, like the bridge
     R = np.array(rows)
     return R[n_settle - 5:] - [R[n_settle, 0], 0, 0]
+
+
+def standing_sag(env, kp, kv):
+    """Mean |femur error| (deg) with the robot standing still on the floor at the default pose."""
+    m, d = env.model, env.data
+    m.actuator_gainprm[:, 0] = kp; m.actuator_biasprm[:, 1] = -kp; m.actuator_biasprm[:, 2] = -kv
+    mujoco.mj_resetDataKeyframe(m, d, env.key_id)
+    for _ in range(150 * env.decimation):
+        d.ctrl[:] = env.default_q
+        mujoco.mj_step(m, d)
+    return float(np.degrees(np.abs(d.qpos[env.qadr] - env.default_q)[1::3]).mean())
 
 
 def step_times(R):
@@ -76,6 +92,9 @@ def main():
     p.add_argument("--t10", type=float, default=0.12, help="real time to 10%% of the step (s), if no --log")
     p.add_argument("--t90", type=float, default=0.30, help="real time to 90%% of the step (s), if no --log")
     p.add_argument("--write-config", help="write a training config with the fitted servo model here")
+    p.add_argument("--no-profile", action="store_true", help="old model: soft PD + delay only (no motion profile)")
+    p.add_argument("--max-sag", type=float, default=0.6, help="max standing femur sag (deg) allowed; real robot ~0.3-0.6")
+    p.add_argument("--max-vel", type=float, default=4.7, help="servo top speed rad/s (STS3215 12 V: 0.222 s/60 deg = 4.7)")
     args = p.parse_args()
 
     cfg_path = Path(args.config)
@@ -99,9 +118,16 @@ def main():
     print(f"sim now (kp {nom_kp:g}, kv {nom_kv:g}, no delay): 10% at {1000*base[0]:.0f} ms, 90% at {1000*base[1]:.0f} ms\n")
 
     best = None
-    grid = itertools.product([0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 8, 10], [0, 0.05, 0.1, 0.2, 0.3, 0.5], range(0, 7))
-    for kp, kv, dl in grid:
-        R = simulate_step(env, k, kp, kv, dl)
+    if args.no_profile:
+        grid = [(kp, kv, dl, None) for kp, kv, dl in
+                itertools.product([0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 8, 10], [0, 0.05, 0.1, 0.2, 0.3, 0.5], range(0, 7))]
+    else:
+        stiff = [kp for kp in (15, 20, 25, 30, 40, 50) if standing_sag(env, kp, 0.0) <= args.max_sag]
+        print("stiffness meeting the standing sag limit:", stiff)
+        grid = [(kp, kv, dl, (acc, args.max_vel)) for kp, kv, dl, acc in
+                itertools.product(stiff[:3], [0, 0.1, 0.3, 0.6], range(0, 6), [15, 20, 25, 30, 39, 50, 60])]
+    for kp, kv, dl, prof in grid:
+        R = simulate_step(env, k, kp, kv, dl, prof=prof)
         times = step_times(R)
         if np.any(np.isnan(times)):
             continue
@@ -111,19 +137,27 @@ def main():
         else:
             err = float(np.sqrt(np.mean((tm - real_times) ** 2)))
         if best is None or err < best[0]:
-            best = (err, kp, kv, dl, tm)
-    err, kp, kv, dl, tm = best
-    print(f"best fit: kp {kp:g}  kv {kv:g}  action delay {dl} steps ({dl*env.dt*1000:.0f} ms)")
+            best = (err, kp, kv, dl, tm, prof)
+    err, kp, kv, dl, tm, prof = best
+    print(f"best fit: kp {kp:g}  kv {kv:g}  action delay {dl} steps ({dl*env.dt*1000:.0f} ms)"
+          + (f"  profile max_acc {prof[0]:g} rad/s^2, max_vel {prof[1]:g} rad/s" if prof else "")
+          + f"  (curve rms err {err:.3f})")
+    print(f"   standing femur sag {standing_sag(env, kp, kv):.2f} deg (real ~0.3-0.6)")
     print(f"   sim: 10% at {1000*tm[0]:.0f} ms, 90% at {1000*tm[1]:.0f} ms   (real {1000*real_times[0]:.0f} / {1000*real_times[1]:.0f} ms)")
 
     if args.write_config:
         new = copy.deepcopy(cfg)
         new["control"]["kp"] = kp
         new["control"]["kv"] = kv
+        if prof:
+            new["control"]["profile"] = {"max_acc": prof[0], "max_vel": prof[1]}
+            new["domain_rand"]["profile_acc_scale"] = [0.8, 1.2]
+        else:
+            new["control"].pop("profile", None)
         dr = new["domain_rand"]
         dr["enabled"] = True
         dr["action_delay_steps"] = [max(0, dl - 1), dl + 1]
-        dr["kp_scale"] = [0.75, 1.25]
+        dr["kp_scale"] = [0.75, 1.25] if not prof else [0.8, 1.2]
         dr["kv_scale"] = [0.5, 1.5] if kv > 0 else dr.get("kv_scale", [0.85, 1.15])
         out = Path(args.write_config)
         if out.resolve().parent != cfg_path.resolve().parent:

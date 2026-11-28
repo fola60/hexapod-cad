@@ -101,6 +101,9 @@ class PolicyRunner:
         expect = [f"{l}_{j}" for l in LEGS for j in ("hip", "femur", "tibia")]
         if names != expect:
             raise ValueError(f"joint order {names} does not match the robot protocol {expect}")
+        asc = cfg["control"]["action_scale"]          # one number, or per joint type {"hip", "femur", "tibia"}
+        self.action_scale = (np.array([float(asc[n.rsplit("_", 1)[1]]) for n in names]) if isinstance(asc, dict)
+                             else np.full(NU, float(asc)))
         key = m.key(cfg["robot"]["default_keyframe"]).id
         self.default_q = m.key_qpos[key][m.jnt_qposadr[jids]].copy()
         self.q_lo, self.q_hi = m.jnt_range[jids, 0].copy(), m.jnt_range[jids, 1].copy()

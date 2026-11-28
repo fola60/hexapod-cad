@@ -8,6 +8,17 @@ import numpy as np
 
 from height_pose import HeightPose, nominal_height
 
+def servo_profile_step(x, v, target, acc, vmax, dt, xp=np):
+    """One step of an STS-style motion profile: the servo's internal setpoint x (velocity v) chases the commanded
+    target with at most `acc` (rad/s^2) and `vmax` (rad/s), braking so it stops on the target. Works on numpy or jax."""
+    err = target - x
+    v_des = xp.sign(err) * xp.minimum(xp.sqrt(2.0 * acc * xp.abs(err)), vmax)
+    v = v + xp.clip(v_des - v, -acc * dt, acc * dt)
+    x_new = x + v * dt
+    crossed = xp.sign(target - x_new) * xp.sign(err) < 0          # passed the target this step: land on it
+    return xp.where(crossed, target, x_new), xp.where(crossed, 0.0, v)
+
+
 REWARD_TERMS = (
     "tracking_lin_vel",
     "tracking_ang_vel",
@@ -120,7 +131,19 @@ class HexapodEnv(gym.Env):
 
         self.decimation = max(1, int(round(cc["policy_dt"] / m.opt.timestep)))
         self.dt = self.decimation * m.opt.timestep
-        self.action_scale = cc["action_scale"]
+        self.phys_dt = float(m.opt.timestep)
+        # optional servo motion profile (control.profile = {"max_acc": rad/s^2, "max_vel": rad/s}); absent = off
+        self.profile = cc.get("profile")
+        self.action_scale_vec = None                    # filled once joints are known (per-joint action range)
+        self.prof_acc = float(self.profile["max_acc"]) if self.profile else 0.0
+        # action range: one number for every joint, or per joint type {"hip": rad, "femur": rad, "tibia": rad}
+        asc = cc["action_scale"]
+        jnames = [m.joint(int(j)).name for j in jids]
+        if isinstance(asc, dict):
+            self.action_scale_vec = np.array([float(asc[n.rsplit("_", 1)[1]]) for n in jnames])
+        else:
+            self.action_scale_vec = np.full(len(jnames), float(asc))
+        self.action_scale = self.action_scale_vec
         self.action_clip = cc["action_clip"]
         self.max_steps = int(round(cfg["episode"]["max_time_s"] / self.dt))
         g = np.asarray(m.opt.gravity, dtype=np.float64)
@@ -188,6 +211,8 @@ class HexapodEnv(gym.Env):
         self.last_dof_vel = np.zeros(self.nu)
         self.feet_air_time = np.zeros(self.n_feet)
         self.feet_stance_time = np.zeros(self.n_feet)
+        self.prof_x = self.data.qpos[self.qadr].copy() if hasattr(self, "qadr") else None
+        self.prof_v = np.zeros(self.nu)
         self.last_contacts = np.zeros(self.n_feet, dtype=bool)
         self.foot_contact = np.zeros(self.n_feet, dtype=bool)
         self.next_push = np.inf
@@ -218,8 +243,12 @@ class HexapodEnv(gym.Env):
         m.actuator_biasprm[:, 1] = -self.nom_kp
         m.actuator_biasprm[:, 2] = -self.nom_kv
         m.actuator_forcerange[:] = self.nom_forcerange
+        if self.profile:
+            self.prof_acc = float(self.profile["max_acc"])
         if not self.randomize:
             return 0
+        if self.profile:
+            self.prof_acc = float(self.profile["max_acc"]) * rng.uniform(*dr.get("profile_acc_scale", [1.0, 1.0]))
         f = rng.uniform(*dr["friction"])
         m.geom_friction[self.floor_id, 0] = f
         m.geom_friction[self.foot_ids, 0] = f
@@ -386,7 +415,9 @@ class HexapodEnv(gym.Env):
         a = np.clip(np.asarray(action, dtype=np.float64), -self.action_clip, self.action_clip)
         self.action_buf.append(a)
         applied = self.action_buf[0]
-        d.ctrl[:] = np.clip(self.action_base() + self.action_scale * applied, self.q_lo, self.q_hi)
+        target = np.clip(self.action_base() + self.action_scale * applied, self.q_lo, self.q_hi)
+        if not self.profile:
+            d.ctrl[:] = target
 
         if self.randomize and self.step_count >= self.next_push:
             v = self.cfg["domain_rand"]["push_vel_xy"]
@@ -394,6 +425,10 @@ class HexapodEnv(gym.Env):
             self._schedule_push()
 
         for _ in range(self.decimation):
+            if self.profile:
+                self.prof_x, self.prof_v = servo_profile_step(self.prof_x, self.prof_v, target, self.prof_acc,
+                                                              float(self.profile["max_vel"]), self.phys_dt)
+                d.ctrl[:] = self.prof_x
             mujoco.mj_step(m, d)
         self.step_count += 1
         self._update_state()

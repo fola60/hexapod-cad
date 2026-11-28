@@ -18,9 +18,13 @@
     "policy_dt": 0.02,
     "action_scale": 0.25,
     "action_clip": 1.0,
-    "kp": 5,
-    "kv": 0,
-    "torque_limit": null
+    "kp": 25,
+    "kv": 0.6,
+    "torque_limit": null,
+    "profile": {
+      "max_acc": 39,
+      "max_vel": 4.7
+    }
   },
   "mjx": {
     "iterations": 4,
@@ -127,21 +131,25 @@
       1.1
     ],
     "kp_scale": [
-      0.75,
-      1.25
+      0.8,
+      1.2
     ],
     "kv_scale": [
       0.5,
       1.5
     ],
     "action_delay_steps": [
-      2,
-      4
+      0,
+      2
     ],
     "push_interval_s": [
       4.0,
       8.0
     ],
-    "push_vel_xy": 0.3
+    "push_vel_xy": 0.3,
+    "profile_acc_scale": [
+      0.8,
+      1.2
+    ]
   }
 }

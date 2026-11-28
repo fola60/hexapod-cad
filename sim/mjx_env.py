@@ -6,7 +6,7 @@ import mujoco
 import numpy as np
 from mujoco import mjx
 
-from hexapod_env import REWARD_TERMS, HexapodEnv
+from hexapod_env import REWARD_TERMS, HexapodEnv, servo_profile_step
 
 
 def quat_mul(a, b):
@@ -34,6 +34,7 @@ class Params(NamedTuple):
     kv: jax.Array
     force_scale: jax.Array
     delay: jax.Array
+    prof_acc: jax.Array
 
 
 class State(NamedTuple):
@@ -50,6 +51,10 @@ class State(NamedTuple):
     air_time: jax.Array
     last_contacts: jax.Array
     stance_time: jax.Array
+    prof_x: jax.Array
+    prof_v: jax.Array
+    cmd_lo: jax.Array      # current command ranges [vx, vy, yaw(, height)]: the training curriculum widens these
+    cmd_hi: jax.Array
 
 
 class MJXHexapodEnv:
@@ -81,6 +86,15 @@ class MJXHexapodEnv:
         self.actor_obs_dim = cpu.actor_obs_dim
         self.dt = cpu.dt
         self.decimation = cpu.decimation
+        self.phys_dt = cpu.phys_dt
+        self.profile = cpu.profile
+        self.prof_acc_nom = jnp.float32(cpu.profile["max_acc"] if cpu.profile else 0.0)
+        self.prof_vmax = jnp.float32(cpu.profile["max_vel"] if cpu.profile else 0.0)
+        self.action_scale = jnp.asarray(cpu.action_scale_vec, dtype=jnp.float32)   # per joint
+        cc = cpu.cfg["commands"]
+        keys = ["vx", "vy", "yaw"] + (["height"] if cpu.has_height else [])
+        self.cmd_lo0 = jnp.asarray([cc[k][0] for k in keys], dtype=jnp.float32)
+        self.cmd_hi0 = jnp.asarray([cc[k][1] for k in keys], dtype=jnp.float32)
         self.max_steps = cpu.max_steps
         self.ra = cpu.root_qadr
         self.rv = cpu.root_vadr
@@ -141,9 +155,10 @@ class MJXHexapodEnv:
                 kv=self.nom_kv,
                 force_scale=jnp.ones(self.nu, dtype=jnp.float32),
                 delay=jnp.int32(0),
+                prof_acc=self.prof_acc_nom,
             )
         dr = self.cfg["domain_rand"]
-        k = jax.random.split(key, 7)
+        k = jax.random.split(key, 8)
         lo, hi = dr["action_delay_steps"]
         return Params(
             friction=self._uniform(k[0], dr["friction"]),
@@ -153,6 +168,7 @@ class MJXHexapodEnv:
             kv=self.nom_kv * self._uniform(k[4], dr["kv_scale"], (self.nu,)),
             force_scale=self._uniform(k[5], dr["torque_limit_scale"], (self.nu,)),
             delay=jax.random.randint(k[6], (), lo, hi + 1),
+            prof_acc=self.prof_acc_nom * self._uniform(k[7], dr.get("profile_acc_scale", [1.0, 1.0])),
         )
 
     def _model(self, p):
@@ -179,16 +195,16 @@ class MJXHexapodEnv:
             c = c.at[3].set((command[3] - self.nominal_height) * self.s_cmd[3])
         return c
 
-    def _sample_command(self, key, step_count):
+    def _sample_command(self, key, step_count, lo, hi):
         cc = self.cfg["commands"]
         k = jax.random.split(key, 7)
-        c = jnp.stack([self._uniform(k[0], cc["vx"]), self._uniform(k[1], cc["vy"]), self._uniform(k[2], cc["yaw"])])
+        c = jnp.stack([self._uniform(k[i], (lo[i], hi[i])) for i in range(3)])
         c = jnp.where(jax.random.uniform(k[3]) < cc["zero_prob"], 0.0, c)
         small = jnp.linalg.norm(c[:2]) < cc["min_xy"]
         c = c.at[:2].set(jnp.where(small, 0.0, c[:2]))
         if self.has_height:
             h = jnp.where(jax.random.uniform(k[5]) < cc.get("height_nominal_prob", 0.3),
-                          self.nominal_height, self._uniform(k[6], cc["height"]))
+                          self.nominal_height, self._uniform(k[6], (lo[3], hi[3])))
             c = jnp.concatenate([c, h[None]])
         at = step_count + jnp.round(self._uniform(k[4], cc["resample_s"]) / self.dt).astype(jnp.int32)
         return c, at
@@ -254,7 +270,9 @@ class MJXHexapodEnv:
         ])
         return jnp.nan_to_num(obs, nan=0.0, posinf=0.0, neginf=0.0).astype(jnp.float32)
 
-    def _reset_one(self, key):
+    def _reset_one(self, key, lo=None, hi=None):
+        lo = self.cmd_lo0 if lo is None else lo
+        hi = self.cmd_hi0 if hi is None else hi
         k = jax.random.split(key, 7)
         p = self._sample_params(k[0])
         n = self.cfg["episode"]["reset_joint_noise"]
@@ -272,7 +290,7 @@ class MJXHexapodEnv:
         )
         d = mjx.forward(self._model(p), d)
         zero = jnp.int32(0)
-        command, resample_at = self._sample_command(k[3], zero)
+        command, resample_at = self._sample_command(k[3], zero, lo, hi)
         state = State(
             data=d,
             params=p,
@@ -287,10 +305,20 @@ class MJXHexapodEnv:
             air_time=jnp.zeros(self.n_feet, dtype=jnp.float32),
             last_contacts=jnp.zeros(self.n_feet, dtype=bool),
             stance_time=jnp.zeros(self.n_feet, dtype=jnp.float32),
+            prof_x=d.qpos[self.qadr],
+            prof_v=jnp.zeros(self.nu, dtype=jnp.float32),
+            cmd_lo=lo,
+            cmd_hi=hi,
         )
         meas = self._measure(d)
         obs = self._obs(meas, command, state.last_action, p.friction, k[5])
         return state, obs
+
+    def set_command_ranges(self, state, lo, hi):
+        """Set every env's command ranges (the curriculum calls this between iterations)."""
+        lo = jnp.broadcast_to(jnp.asarray(lo, dtype=jnp.float32), state.cmd_lo.shape)
+        hi = jnp.broadcast_to(jnp.asarray(hi, dtype=jnp.float32), state.cmd_hi.shape)
+        return state._replace(cmd_lo=lo, cmd_hi=hi)
 
     def _reset_batch(self, key):
         return jax.vmap(self._reset_one)(jax.random.split(key, self.num_envs))
@@ -347,7 +375,7 @@ class MJXHexapodEnv:
         a = jnp.clip(action.astype(jnp.float32), -clip, clip)
         buf = jnp.concatenate([a[None], s.action_buf[:-1]], axis=0)
         applied = buf[p.delay]
-        ctrl = jnp.clip(self._action_base(s.command) + self.cfg["control"]["action_scale"] * applied, self.q_lo, self.q_hi)
+        ctrl = jnp.clip(self._action_base(s.command) + self.action_scale * applied, self.q_lo, self.q_hi)
         d = s.data.replace(ctrl=ctrl)
 
         push_at = s.push_at
@@ -358,7 +386,15 @@ class MJXHexapodEnv:
             d = d.replace(qvel=d.qvel.at[self.rv:self.rv + 2].add(kick))
             push_at = jnp.where(do_push, self._sample_push(k[5], s.step_count), s.push_at)
 
-        d = jax.lax.fori_loop(0, self.decimation, lambda _, dd: mjx.step(mi, dd), d)
+        if self.profile:
+            def sub(_, c):
+                dd, px, pv = c
+                px, pv = servo_profile_step(px, pv, ctrl, p.prof_acc, self.prof_vmax, self.phys_dt, xp=jnp)
+                return mjx.step(mi, dd.replace(ctrl=px)), px, pv
+            d, prof_x, prof_v = jax.lax.fori_loop(0, self.decimation, sub, (d, s.prof_x, s.prof_v))
+        else:
+            d = jax.lax.fori_loop(0, self.decimation, lambda _, dd: mjx.step(mi, dd), d)
+            prof_x, prof_v = s.prof_x, s.prof_v
         step_count = s.step_count + 1
         meas = self._measure(d)
 
@@ -380,7 +416,7 @@ class MJXHexapodEnv:
         reward = reward + term_rew
         truncated = (~fell) & (step_count >= self.max_steps)
 
-        new_cmd, new_at = self._sample_command(k[1], step_count)
+        new_cmd, new_at = self._sample_command(k[1], step_count, s.cmd_lo, s.cmd_hi)
         resample = step_count >= s.resample_at
         command = jnp.where(resample, new_cmd, s.command)
         resample_at = jnp.where(resample, new_at, s.resample_at)
@@ -400,11 +436,15 @@ class MJXHexapodEnv:
             air_time=air_time,
             last_contacts=contacts,
             stance_time=stance_time,
+            prof_x=prof_x,
+            prof_v=prof_v,
+            cmd_lo=s.cmd_lo,
+            cmd_hi=s.cmd_hi,
         )
         info = jnp.concatenate([terms, jnp.stack([term_rew, lin_err, yaw_err])]).astype(jnp.float32)
 
         done = fell | truncated
-        reset_state, reset_obs = self._reset_one(k[4])
+        reset_state, reset_obs = self._reset_one(k[4], s.cmd_lo, s.cmd_hi)   # keep curriculum ranges across resets
         out_state = jax.tree_util.tree_map(lambda r, n: jnp.where(done, r, n), reset_state, nxt)
         out_obs = jnp.where(done, reset_obs, obs)
         return out_state, out_obs, obs, reward.astype(jnp.float32), fell.astype(jnp.float32), truncated.astype(jnp.float32), info
