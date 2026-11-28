@@ -28,6 +28,9 @@ REWARD_TERMS = (
     "orientation",
     "torques",
     "action_rate",
+    "action_smoothness",
+    "dof_vel",
+    "mech_power",
     "dof_acc",
     "collision",
     "foot_slip",
@@ -35,6 +38,8 @@ REWARD_TERMS = (
     "tracking_height",
     "feet_swing_height",
     "feet_stance_time",
+    "default_pose",
+    "stand_still",
 )
 INFO_KEYS = tuple(f"rew_{k}" for k in REWARD_TERMS) + ("rew_termination", "lin_vel_error", "yaw_error")
 
@@ -207,6 +212,7 @@ class HexapodEnv(gym.Env):
     def _clear_buffers(self, delay):
         self.step_count = 0
         self.last_action = np.zeros(self.nu)
+        self.prev_last_action = np.zeros(self.nu)
         self.action_buf = deque([np.zeros(self.nu) for _ in range(delay + 1)], maxlen=delay + 1)
         self.last_dof_vel = np.zeros(self.nu)
         self.feet_air_time = np.zeros(self.n_feet)
@@ -320,21 +326,23 @@ class HexapodEnv(gym.Env):
         self.base_contact = bool(np.any(touching & self.geom_base))
         self.n_collisions = int(np.sum(touching & self.geom_nonfoot))
 
-    def _swing_height_term(self, cmd, rc):
-        """Squared distance of each airborne foot from the target swing height, summed (only while commanded to move)."""
-        if np.linalg.norm(cmd[:2]) <= rc["feet_air_time_min_cmd"] and abs(cmd[2]) < 0.1:
-            return 0.0
-        h = self.data.geom_xpos[self.foot_ids, 2] - self.foot_r - self.floor_z
-        return float(np.sum((h - rc.get("feet_swing_height_target", 0.03)) ** 2 * (~self.foot_contact)))
-
-    def _foot_speed_xy2(self):
+    def _foot_vel_xy2_all(self):
         out = np.zeros(self.n_feet)
         res = np.zeros(6)
         for k, g in enumerate(self.foot_ids):
-            if self.foot_contact[k]:
-                mujoco.mj_objectVelocity(self.model, self.data, mujoco.mjtObj.mjOBJ_GEOM, int(g), res, 0)
-                out[k] = res[3] ** 2 + res[4] ** 2
+            mujoco.mj_objectVelocity(self.model, self.data, mujoco.mjtObj.mjOBJ_GEOM, int(g), res, 0)
+            out[k] = res[3] ** 2 + res[4] ** 2
         return out
+
+    def _swing_height_term(self, cmd, rc, foot_vxy):
+        """Speed-weighted squared distance of airborne feet from target swing height (allows smooth vertical lift/land)."""
+        if np.linalg.norm(cmd[:2]) <= rc["feet_air_time_min_cmd"] and abs(cmd[2]) < 0.1:
+            return 0.0
+        h = self.data.geom_xpos[self.foot_ids, 2] - self.foot_r - self.floor_z
+        return float(np.sum((h - rc.get("feet_swing_height_target", 0.022)) ** 2 * foot_vxy * (~self.foot_contact)))
+
+    def _foot_speed_xy2(self):
+        return self._foot_vel_xy2_all() * self.foot_contact
 
     def _obs(self):
         nc = self.cfg["obs"]["noise"]
@@ -389,6 +397,10 @@ class HexapodEnv(gym.Env):
         self.last_contacts = contact.copy()
 
         q = self.dof_pos
+        q_base = self.action_base()
+        pose_err2 = float(np.sum((q - q_base) ** 2))
+        foot_vxy2 = self._foot_vel_xy2_all()
+        foot_vxy = np.sqrt(foot_vxy2)
         raw = {
             "tracking_lin_vel": np.exp(-lin_err2 / sigma),
             "tracking_ang_vel": np.exp(-yaw_err ** 2 / sigma_yaw),
@@ -398,14 +410,19 @@ class HexapodEnv(gym.Env):
             "orientation": float(np.sum(self.proj_gravity[:2] ** 2)),
             "torques": float(np.sum(self.data.actuator_force ** 2)),
             "action_rate": float(np.sum((action - self.last_action) ** 2)),
+            "action_smoothness": float(np.sum((action - 2.0 * self.last_action + self.prev_last_action) ** 2)),
+            "dof_vel": float(np.sum(self.dof_vel ** 2)),
+            "mech_power": float(np.sum(np.abs(self.data.actuator_force * self.dof_vel))),
             "dof_acc": float(np.sum(((self.dof_vel - self.last_dof_vel) / self.dt) ** 2)),
             "collision": float(self.n_collisions),
-            "foot_slip": float(np.sum(self._foot_speed_xy2())),
+            "foot_slip": float(np.sum(foot_vxy2 * contact)),
             "dof_pos_limits": float(np.sum(np.clip(self.soft_lo - q, 0.0, None) + np.clip(q - self.soft_hi, 0.0, None))),
             "tracking_height": (np.exp(-(self.base_height - cmd[3]) ** 2 / rc.get("tracking_sigma_height", 0.0004))
                                 if self.has_height else 0.0),
-            "feet_swing_height": self._swing_height_term(cmd, rc),
+            "feet_swing_height": self._swing_height_term(cmd, rc, foot_vxy),
             "feet_stance_time": stance,
+            "default_pose": pose_err2,
+            "stand_still": 0.0 if moving else pose_err2,
         }
         terms = {k: float(raw[k]) * self.weights[k] * self.dt for k in REWARD_TERMS}
         return terms, np.sqrt(lin_err2), abs(yaw_err)
@@ -455,6 +472,7 @@ class HexapodEnv(gym.Env):
         if self.step_count >= self.next_resample:
             self._sample_command()
 
+        self.prev_last_action = self.last_action.copy()
         self.last_action = a
         self.last_dof_vel = self.dof_vel.copy()
         obs = self._obs()

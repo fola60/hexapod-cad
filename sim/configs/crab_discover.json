@@ -17,9 +17,9 @@
   "control": {
     "policy_dt": 0.02,
     "action_scale": {
-      "hip": 0.35,
-      "femur": 0.35,
-      "tibia": 0.35
+      "hip": 0.25,
+      "femur": 0.30,
+      "tibia": 0.25
     },
     "action_clip": 1.0,
     "kp": 25,
@@ -43,16 +43,16 @@
   },
   "commands": {
     "vx": [
-      -0.3,
-      0.5
-    ],
-    "vy": [
-      -0.3,
+      -0.2,
       0.3
     ],
+    "vy": [
+      -0.2,
+      0.2
+    ],
     "yaw": [
-      -1.0,
-      1.0
+      -0.8,
+      0.8
     ],
     "resample_s": [
       5.0,
@@ -61,30 +61,30 @@
     "zero_prob": 0.15,
     "min_xy": 0.05,
     "height": [
-      0.07,
-      0.12
+      0.075,
+      0.115
     ],
     "height_nominal_prob": 0.3,
     "curriculum": {
       "vx": [
-        -0.2,
-        0.3,
-        -0.6,
-        1.0
+        -0.15,
+        0.20,
+        -0.35,
+        0.45
       ],
       "vy": [
-        0.2,
-        0.5
+        0.15,
+        0.30
       ],
       "height": [
-        0.082,
-        0.102,
-        0.045,
-        0.135
+        0.085,
+        0.100,
+        0.065,
+        0.120
       ],
-      "step_v": 0.1,
+      "step_v": 0.05,
       "step_h": 0.005,
-      "lin_threshold": 0.8,
+      "lin_threshold": 0.78,
       "height_threshold": 0.85,
       "every": 10,
       "min_samples": 2000
@@ -115,28 +115,33 @@
     "termination_penalty": -5.0,
     "tracking_sigma": 0.05,
     "tracking_sigma_yaw": 0.15,
-    "feet_air_time_target": 0.3,
-    "feet_air_time_min_cmd": 0.1,
+    "feet_air_time_target": 0.20,
+    "feet_air_time_min_cmd": 0.08,
     "soft_dof_pos_limit": 0.9,
     "weights": {
-      "tracking_lin_vel": 1.0,
-      "tracking_ang_vel": 0.5,
-      "feet_air_time": 1.0,
+      "tracking_lin_vel": 1.5,
+      "tracking_ang_vel": 0.75,
+      "feet_air_time": 0.5,
       "lin_vel_z": -2.0,
-      "ang_vel_xy": -0.05,
-      "orientation": -1.0,
-      "torques": -0.0001,
-      "action_rate": -0.01,
+      "ang_vel_xy": -0.1,
+      "orientation": -1.5,
+      "torques": -0.003,
+      "action_rate": -0.15,
+      "action_smoothness": -0.05,
+      "dof_vel": -0.002,
+      "mech_power": -0.002,
       "dof_acc": -2.5e-07,
-      "collision": -1.0,
-      "foot_slip": -1.0,
-      "dof_pos_limits": -1.0,
+      "collision": -2.0,
+      "foot_slip": -1.5,
+      "dof_pos_limits": -2.0,
       "tracking_height": 0.5,
-      "feet_swing_height": -150.0,
-      "feet_stance_time": -0.1
+      "feet_swing_height": -60.0,
+      "feet_stance_time": -0.15,
+      "default_pose": -0.08,
+      "stand_still": -0.6
     },
     "tracking_sigma_height": 0.0004,
-    "feet_swing_height_target": 0.03,
+    "feet_swing_height_target": 0.022,
     "feet_stance_time_max": 0.5,
     "feet_lift_min": 0.01
   },
@@ -167,8 +172,8 @@
       1.5
     ],
     "action_delay_steps": [
-      0,
-      2
+      1,
+      3
     ],
     "push_interval_s": [
       4.0,

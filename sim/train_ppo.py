@@ -29,7 +29,7 @@ def build_parser(description="PPO with asymmetric actor-critic for the hexapod e
     p.add_argument("--torch-deterministic", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--cuda", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--torch-threads", type=int, default=4)
-    p.add_argument("--randomize", action="store_true")
+    p.add_argument("--randomize", action=argparse.BooleanOptionalAction, default=None)
     p.add_argument("--total-timesteps", type=int, default=50_000_000)
     p.add_argument("--num-envs", type=int, default=32)
     p.add_argument("--num-steps", type=int, default=48)
@@ -44,11 +44,13 @@ def build_parser(description="PPO with asymmetric actor-critic for the hexapod e
     p.add_argument("--norm-adv", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--clip-coef", type=float, default=0.2)
     p.add_argument("--clip-vloss", action=argparse.BooleanOptionalAction, default=True)
-    p.add_argument("--ent-coef", type=float, default=0.005)
+    p.add_argument("--ent-coef", type=float, default=0.0005)
     p.add_argument("--vf-coef", type=float, default=1.0)
     p.add_argument("--max-grad-norm", type=float, default=1.0)
     p.add_argument("--hidden-sizes", type=int, nargs="+", default=[512, 256, 128])
-    p.add_argument("--init-std", type=float, default=0.5)
+    p.add_argument("--init-std", type=float, default=0.35)
+    p.add_argument("--min-std", type=float, default=0.05)
+    p.add_argument("--max-std", type=float, default=0.5)
     p.add_argument("--bound-coef", type=float, default=1.0)
     p.add_argument("--action-bound", type=float, default=1.0)
     p.add_argument("--eval-every", type=int, default=50)
@@ -160,6 +162,8 @@ def ppo_update(agent, optimizer, b_obs, b_logprobs, b_actions, b_advantages, b_r
             loss.backward()
             nn.utils.clip_grad_norm_(agent.parameters(), args.max_grad_norm)
             optimizer.step()
+            with torch.no_grad():
+                agent.actor_logstd.clamp_(float(np.log(args.min_std)), float(np.log(args.max_std)))
     return {
         "value_loss": v_loss.item(),
         "policy_loss": pg_loss.item(),
