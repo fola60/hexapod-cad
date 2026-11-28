@@ -1,0 +1,183 @@
+{
+  "robot": {
+    "model": "../crab.xml",
+    "base_body": "base_link",
+    "imu_site": "imu",
+    "floor_geom": "floor",
+    "foot_geoms": [
+      "FL_foot",
+      "ML_foot",
+      "RL_foot",
+      "FR_foot",
+      "MR_foot",
+      "RR_foot"
+    ],
+    "default_keyframe": "stand"
+  },
+  "control": {
+    "policy_dt": 0.02,
+    "action_scale": {
+      "hip": 0.35,
+      "femur": 0.35,
+      "tibia": 0.35
+    },
+    "action_clip": 1.0,
+    "kp": 25,
+    "kv": 0.6,
+    "torque_limit": null,
+    "profile": {
+      "max_acc": 39,
+      "max_vel": 4.7
+    }
+  },
+  "mjx": {
+    "iterations": 4,
+    "ls_iterations": 8
+  },
+  "episode": {
+    "max_time_s": 20.0,
+    "fall_tilt_deg": 60.0,
+    "min_base_height": 0.04,
+    "reset_joint_noise": 0.05,
+    "random_yaw": true
+  },
+  "commands": {
+    "vx": [
+      -0.3,
+      0.5
+    ],
+    "vy": [
+      -0.3,
+      0.3
+    ],
+    "yaw": [
+      -1.0,
+      1.0
+    ],
+    "resample_s": [
+      5.0,
+      10.0
+    ],
+    "zero_prob": 0.15,
+    "min_xy": 0.05,
+    "height": [
+      0.07,
+      0.12
+    ],
+    "height_nominal_prob": 0.3,
+    "curriculum": {
+      "vx": [
+        -0.2,
+        0.3,
+        -0.6,
+        1.0
+      ],
+      "vy": [
+        0.2,
+        0.5
+      ],
+      "height": [
+        0.082,
+        0.102,
+        0.045,
+        0.135
+      ],
+      "step_v": 0.1,
+      "step_h": 0.005,
+      "lin_threshold": 0.8,
+      "height_threshold": 0.85,
+      "every": 10,
+      "min_samples": 2000
+    }
+  },
+  "obs": {
+    "scales": {
+      "ang_vel": 0.25,
+      "cmd": [
+        2.0,
+        2.0,
+        0.25,
+        10.0
+      ],
+      "dof_vel": 0.05,
+      "lin_vel": 2.0
+    },
+    "noise": {
+      "enabled": true,
+      "ang_vel": 0.2,
+      "gravity": 0.05,
+      "dof_pos": 0.01,
+      "dof_vel": 1.5
+    }
+  },
+  "rewards": {
+    "only_positive_rewards": true,
+    "termination_penalty": -5.0,
+    "tracking_sigma": 0.05,
+    "tracking_sigma_yaw": 0.15,
+    "feet_air_time_target": 0.3,
+    "feet_air_time_min_cmd": 0.1,
+    "soft_dof_pos_limit": 0.9,
+    "weights": {
+      "tracking_lin_vel": 1.0,
+      "tracking_ang_vel": 0.5,
+      "feet_air_time": 1.0,
+      "lin_vel_z": -2.0,
+      "ang_vel_xy": -0.05,
+      "orientation": -1.0,
+      "torques": -0.0001,
+      "action_rate": -0.01,
+      "dof_acc": -2.5e-07,
+      "collision": -1.0,
+      "foot_slip": -1.0,
+      "dof_pos_limits": -1.0,
+      "tracking_height": 0.5,
+      "feet_swing_height": -150.0,
+      "feet_stance_time": -0.1
+    },
+    "tracking_sigma_height": 0.0004,
+    "feet_swing_height_target": 0.03,
+    "feet_stance_time_max": 0.5,
+    "feet_lift_min": 0.01
+  },
+  "domain_rand": {
+    "enabled": true,
+    "friction": [
+      0.3,
+      1.2
+    ],
+    "base_mass_scale": [
+      0.85,
+      1.15
+    ],
+    "payload_kg": [
+      0.0,
+      0.3
+    ],
+    "torque_limit_scale": [
+      0.9,
+      1.1
+    ],
+    "kp_scale": [
+      0.8,
+      1.2
+    ],
+    "kv_scale": [
+      0.5,
+      1.5
+    ],
+    "action_delay_steps": [
+      0,
+      2
+    ],
+    "push_interval_s": [
+      4.0,
+      8.0
+    ],
+    "push_vel_xy": 0.3,
+    "profile_acc_scale": [
+      0.8,
+      1.2
+    ]
+  }
+}
