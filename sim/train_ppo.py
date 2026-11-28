@@ -14,6 +14,7 @@ from gymnasium.vector import AutoresetMode
 from torch.distributions.normal import Normal
 from torch.utils.tensorboard import SummaryWriter
 
+import run_record
 from hexapod_env import INFO_KEYS, HexapodEnv, load_config
 
 SIM_DIR = Path(__file__).resolve().parent
@@ -346,6 +347,7 @@ def setup_run(args):
     run_name = args.run_name or f"crab_{time.strftime('%Y%m%d-%H%M%S')}"
     run_dir = Path(args.runs_dir) / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
+    run_record.start(run_dir, args)   # train.log + run.json
     cfg, cfg_dir = load_config(args.config)
     (run_dir / "config.json").write_text(json.dumps(cfg, indent=2))
     (run_dir / "args.json").write_text(json.dumps(vars(args), indent=2))
@@ -486,4 +488,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run_record.run_main(main)

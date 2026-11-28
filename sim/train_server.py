@@ -3,13 +3,12 @@
     python sim/train_server.py            # serves on 0.0.0.0:$TRAIN_SERVER_PORT (default 8800)
 
 No login: only requests from loopback / private / link-local addresses are accepted. One run at a time.
-Each run is launched through a small supervisor process (this file with --supervise) in its own session, so it keeps
-going if the server stops, and the supervisor records the exit code in runs/<name>/server.json when training ends.
+The runs folder is the source of truth: the training script itself keeps runs/<name>/run.json and train.log up to date
+(see run_record.py), so runs started from a terminal show up and can be stopped too. Runs are started in their own
+session, so they keep going if the server stops or restarts.
 """
 
-import fcntl
 import ipaddress
-import json
 import math
 import os
 import re
@@ -23,6 +22,9 @@ from collections import deque
 from pathlib import Path
 from typing import Optional
 from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import run_record  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SIM = REPO / "sim"
@@ -49,71 +51,6 @@ def is_allowed_addr(host):
     return any(addr in net for net in ALLOWED_NETS)
 
 
-# ---------------------------------------------------------------- run metadata (runs/<name>/server.json)
-
-def update_meta(run_dir, **fields):
-    """Merge fields into server.json under an exclusive lock (the server and the supervisor both write it)."""
-    path = Path(run_dir) / "server.json"
-    with open(path, "a+") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        f.seek(0)
-        text = f.read()
-        meta = json.loads(text) if text.strip() else {}
-        meta.update(fields)
-        f.seek(0)
-        f.truncate()
-        f.write(json.dumps(meta, indent=2))
-        f.flush()
-    return meta
-
-
-def read_meta(run_dir):
-    path = Path(run_dir) / "server.json"
-    if not path.exists():
-        return None
-    with open(path) as f:
-        fcntl.flock(f, fcntl.LOCK_SH)
-        text = f.read()
-    return json.loads(text) if text.strip() else {}
-
-
-def pid_alive(pid, run_name=None):
-    if not pid:
-        return False
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    proc = Path(f"/proc/{pid}")
-    if proc.exists():   # Linux: ignore zombies and pids reused by another program
-        try:
-            if proc.joinpath("stat").read_text().rsplit(")", 1)[1].split()[0] == "Z":
-                return False
-            if run_name and run_name not in proc.joinpath("cmdline").read_bytes().decode(errors="replace"):
-                return False
-        except (OSError, IndexError):
-            return False
-    return True
-
-
-def run_status(name, meta, log):
-    if meta is None:
-        return "unknown"   # a folder not started by this server
-    # the supervisor outlives training only by the moment it takes to record the exit code
-    if pid_alive(meta.get("pid"), name) or pid_alive(meta.get("supervisor_pid"), name):
-        return "running"
-    code = meta.get("exit_code")
-    if code == 0:
-        return "finished"
-    if meta.get("stop_requested_at"):
-        return "stopped"
-    if code is None and log.get("eval_it") and log.get("eval_it") == log.get("iterations"):
-        return "finished"   # supervisor was killed, but the log shows the final eval
-    return "failed"
-
-
 # ---------------------------------------------------------------- train.log parsing
 
 IT_RE = re.compile(r"^it (\d+)/(\d+) step (\d+) sps (\d+) ret(?:100)? (\S+)")
@@ -133,13 +70,14 @@ def tail_lines(path, n, max_bytes=8 << 20):
 
 
 def parse_log(path):
-    out = {"step": None, "sps": None, "ret": None, "eval_return": None, "fall_rate": None, "curriculum": None}
+    out = {"step": None, "sps": None, "ret": None, "eval_return": None, "fall_rate": None, "curriculum": None,
+           "iteration": None, "iterations": None}
     for line in tail_lines(path, 1_000_000):
         if m := IT_RE.match(line):
             out["iteration"], out["iterations"] = int(m[1]), int(m[2])
             out["step"], out["sps"], out["ret"] = int(m[3]), int(m[4]), _num(m[5])
         elif m := EVAL_RE.match(line):
-            out["eval_it"], out["eval_return"], out["fall_rate"] = int(m[1]), _num(m[2]), _num(m[3])
+            out["eval_return"], out["fall_rate"] = _num(m[2]), _num(m[3])
         elif line.startswith("curriculum:"):
             out["curriculum"] = line[len("curriculum:"):].strip()
     return out
@@ -148,25 +86,9 @@ def parse_log(path):
 def _num(s):
     try:
         v = float(s)
-    except ValueError:
+    except (TypeError, ValueError):
         return None
     return v if math.isfinite(v) else None   # "ret nan" before the first episode ends; JSON has no NaN
-
-
-# ---------------------------------------------------------------- supervisor (python sim/train_server.py --supervise ...)
-
-def supervise(run_dir, cmd):
-    """Run cmd with output to train.log, record its pid, then its exit code, in server.json."""
-    run_dir = Path(run_dir)
-    with open(run_dir / "train.log", "ab") as log:
-        child = subprocess.Popen(cmd, cwd=REPO, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
-                                 env={**os.environ, "PYTHONUNBUFFERED": "1"})
-    update_meta(run_dir, pid=child.pid)
-    # signals are meant for the training process (it is signalled directly); the supervisor only waits for it
-    signal.signal(signal.SIGINT, signal.SIG_IGN)
-    signal.signal(signal.SIGHUP, signal.SIG_IGN)
-    code = child.wait()
-    update_meta(run_dir, exit_code=code, ended_at=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
 
 
 # ---------------------------------------------------------------- HTTP API
@@ -193,7 +115,7 @@ def create_app():
 
     app = FastAPI(title="hexapod train server", docs_url=None, redoc_url=None, openapi_url=None)
     start_lock = threading.Lock()
-    children = []   # supervisor Popen objects, polled so they get reaped
+    children = []   # Popen objects of runs started here, polled so they get reaped
 
     @app.middleware("http")
     async def local_only(request: Request, call_next):
@@ -205,25 +127,38 @@ def create_app():
             return JSONResponse({"detail": "forbidden: cross-origin request"}, status_code=403)
         return await call_next(request)
 
-    def run_info(run_dir):
-        meta = read_meta(run_dir)
+    def run_info(run_dir, live):
+        rec = run_record.read(run_dir)
+        status = run_record.status(run_dir, rec)
+        pid = (rec or {}).get("pid")
+        if run_dir.name in live and status != "running":   # e.g. started by older code that writes no run.json
+            status, pid = "running", live[run_dir.name]
         log = parse_log(run_dir / "train.log")
-        return {"name": run_dir.name, "status": run_status(run_dir.name, meta, log),
-                "started_at": (meta or {}).get("started_at"), "exit_code": (meta or {}).get("exit_code"),
-                **{k: log[k] for k in ("step", "sps", "ret", "eval_return", "fall_rate", "curriculum")},
-                "iteration": log.get("iteration"), "iterations": log.get("iterations")}
+        rec = rec or {}
+        info = {"name": run_dir.name, "status": status, "pid": pid if status == "running" else None,
+                "started_at": rec.get("started_at"), "ended_at": rec.get("ended_at"), "error": rec.get("error"),
+                "total_timesteps": rec.get("total_timesteps")}
+        for k, v in log.items():   # run.json fills in what the log can't (backfilled runs have no train.log)
+            info[k] = v if v is not None else rec.get(k)
+        return info
 
     def all_runs():
         for p in children[:]:
             if p.poll() is not None:
                 children.remove(p)
+        live = run_record.training_processes()
         dirs = [d for d in RUNS.iterdir() if d.is_dir() and NAME_RE.match(d.name)] if RUNS.exists() else []
-        runs = [run_info(d) for d in dirs]
+        runs = [run_info(d, live) for d in dirs]
         runs.sort(key=lambda r: (r["started_at"] or "", r["name"]), reverse=True)
-        return runs
+        return runs, live
 
     def active_run():
-        return next((r for r in all_runs() if r["status"] == "running"), None)
+        runs, live = all_runs()
+        active = next((r for r in runs if r["status"] == "running"), None)
+        if active is None and live:   # a training process writing somewhere other than runs/
+            name, pid = next(iter(live.items()))
+            active = {"name": name, "status": "running", "pid": pid, "step": None, "sps": None}
+        return active
 
     def run_dir_for(name):
         if not NAME_RE.match(name) or not (RUNS / name).is_dir():
@@ -266,24 +201,20 @@ def create_app():
                 run_dir.mkdir()
             except FileExistsError:
                 raise HTTPException(409, f"runs/{req.run_name} already exists")
-            started_at = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-            update_meta(run_dir, cmd=cmd, started_at=started_at)
-            with open(run_dir / "supervisor.err", "ab") as err:
-                sup = subprocess.Popen(
-                    [sys.executable, str(Path(__file__).resolve()), "--supervise", str(run_dir), "--", *cmd],
-                    cwd=REPO, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, start_new_session=True)
-            children.append(sup)
-            update_meta(run_dir, supervisor_pid=sup.pid)
-            deadline = time.time() + 10
-            while (meta := read_meta(run_dir)).get("pid") is None and sup.poll() is None and time.time() < deadline:
-                time.sleep(0.05)
-        if meta.get("pid") is None:
-            raise HTTPException(500, f"training process did not start; see runs/{req.run_name}/supervisor.err")
-        return {"name": req.run_name, "pid": meta["pid"], "cmd": cmd, "started_at": started_at}
+            # output goes straight to train.log, which also catches errors before the script's own logging starts
+            with open(run_dir / "train.log", "ab") as log:
+                proc = subprocess.Popen(cmd, cwd=REPO, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+                                        env={**os.environ, "PYTHONUNBUFFERED": "1"}, start_new_session=True)
+            children.append(proc)
+            # the script rewrites this once it is up; until then it marks the run as running (and failed if it dies)
+            record = run_record.launch_record(proc.pid, cmd, run_name=req.run_name, config=f"sim/configs/{req.config}",
+                                              total_timesteps=req.total_timesteps)
+            run_record.write(run_dir, record)
+        return {"name": req.run_name, "pid": proc.pid, "cmd": cmd, "started_at": record["started_at"]}
 
     @app.get("/runs")
     def list_runs():
-        return all_runs()
+        return all_runs()[0]
 
     @app.get("/runs/{name}/log", response_class=PlainTextResponse)
     def run_log(name: str, lines: int = 200):
@@ -293,18 +224,17 @@ def create_app():
     @app.post("/runs/{name}/stop")
     def stop_run(name: str):
         run_dir = run_dir_for(name)
-        meta = read_meta(run_dir) or {}
-        pid = meta.get("pid")
-        if not pid_alive(pid, name):
+        info = next((r for r in all_runs()[0] if r["name"] == name), None)
+        pid = info and info["status"] == "running" and info["pid"]
+        if not pid or not run_record.pid_alive(pid, name):
             raise HTTPException(409, f"run {name} is not running")
-        update_meta(run_dir, stop_requested_at=time.strftime("%Y-%m-%dT%H:%M:%S%z"))
         os.kill(pid, signal.SIGINT)
 
         def escalate():
-            if pid_alive(pid, name):
+            if run_record.pid_alive(pid, name):
                 os.kill(pid, signal.SIGTERM)
         threading.Timer(STOP_GRACE_S, escalate).start()
-        return {"name": name, "pid": pid, "signal": "SIGINT", "sigterm_after_s": STOP_GRACE_S}
+        return {"name": run_dir.name, "pid": pid, "signal": "SIGINT", "sigterm_after_s": STOP_GRACE_S}
 
     @app.get("/status")
     def status():
@@ -330,8 +260,6 @@ def create_app():
 
 
 def main():
-    if len(sys.argv) > 3 and sys.argv[1] == "--supervise" and sys.argv[3] == "--":
-        return supervise(sys.argv[2], sys.argv[4:])
     import uvicorn
     port = int(os.environ.get("TRAIN_SERVER_PORT", "8800"))
     # proxy_headers=False: the client address is always the direct peer, never X-Forwarded-For

@@ -10,6 +10,7 @@ import numpy as np
 import torch
 import torch.optim as optim
 
+import run_record
 from hexapod_env import INFO_KEYS, HexapodEnv
 from mjx_env import MJXHexapodEnv
 from train_ppo import (
@@ -265,4 +266,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run_record.run_main(main)
