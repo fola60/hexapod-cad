@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexapod training</title>
+<style>
+  :root { --bg: #fafafa; --fg: #1d1d1f; --muted: #6e6e73; --card: #fff; --line: #ddd; --accent: #0a66c2;
+          --ok: #1a7f37; --bad: #c62828; --run: #b26a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111; --fg: #eee; --muted: #999; --card: #1c1c1e; --line: #333; --accent: #5aa9ff;
+            --ok: #4cc26a; --bad: #ff6b6b; --run: #f0a840; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+         font: 15px/1.4 system-ui, -apple-system, sans-serif; max-width: 1000px; margin-inline: auto; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  h2 { font-size: 16px; margin: 0 0 8px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .muted { color: var(--muted); }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; align-items: end; }
+  label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 2px; }
+  label.check { flex-direction: row; align-items: center; gap: 6px; color: var(--fg); }
+  input, select, button { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+                          background: var(--bg); color: var(--fg); min-width: 0; }
+  button { cursor: pointer; background: var(--accent); color: #fff; border: none; }
+  button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .running { color: var(--run); font-weight: 600; } .finished { color: var(--ok); }
+  .failed { color: var(--bad); } .stopped, .unknown { color: var(--muted); }
+  pre { margin: 0; max-height: 50vh; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+  #msg { min-height: 1.4em; font-size: 14px; }
+  #msg.err { color: var(--bad); }
+</style>
+</head>
+<body>
+<h1>Hexapod training</h1>
+
+<section>
+  <h2>Machine</h2>
+  <div id="status" class="muted">loading…</div>
+</section>
+
+<section>
+  <h2>Start a run</h2>
+  <form id="start">
+    <label>Config <select name="config" required></select></label>
+    <label>Run name <input name="run_name" required pattern="[A-Za-z0-9_\-]{1,64}" placeholder="crab_x"></label>
+    <label>Total timesteps <input name="total_timesteps" type="number" min="1" value="200000000"></label>
+    <label>Init checkpoint <input name="init_checkpoint" placeholder="runs/crab_x/best.pt"></label>
+    <label>init_std <input name="init_std" type="number" step="any" min="0"></label>
+    <label>num_envs <input name="num_envs" type="number" min="1"></label>
+    <label>seed <input name="seed" type="number" min="0"></label>
+    <label class="check"><input name="randomize" type="checkbox" checked> randomize</label>
+    <button type="submit">Start</button>
+  </form>
+  <div id="msg"></div>
+</section>
+
+<section>
+  <h2>Runs</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Status</th><th>Step</th><th>SPS</th><th>Ret</th><th>Eval</th><th>Fall</th>
+        <th>Curriculum</th><th>Started</th><th></th></tr></thead>
+      <tbody id="runs"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="logbox" hidden>
+  <h2>Log: <span id="logname"></span> <button class="secondary" id="closelog">close</button></h2>
+  <pre id="log"></pre>
+</section>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let logRun = null;
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`); }
+function fmt(v, d = 2) { return v == null ? "–" : (typeof v === "number" ? v.toFixed(d) : esc(v)); }
+function fmtStep(v) { return v == null ? "–" : v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : String(v); }
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+  const ct = r.headers.get("content-type") || "";
+  const body = ct.includes("json") ? await r.json() : await r.text();
+  if (!r.ok) throw new Error(typeof body === "object" ? JSON.stringify(body.detail) : body);
+  return body;
+}
+
+function msg(text, err = false) { $("#msg").textContent = text; $("#msg").className = err ? "err" : ""; }
+
+async function refreshStatus() {
+  try {
+    const s = await api("/status");
+    const gpu = s.gpus.map((g) => `${esc(g.name)} · ${g.util_pct}% · ${g.mem_used_mib}/${g.mem_total_mib} MiB · ${g.temp_c}°C`)
+      .join("<br>") || esc(s.gpu_error || "no GPU");
+    const active = s.active_run ? `active run: <b>${esc(s.active_run.name)}</b>` : "no active run";
+    $("#status").innerHTML = `${gpu}<br>disk free ${s.disk_free_gb} / ${s.disk_total_gb} GB · ${active}`;
+    const sel = $("#start [name=config]");
+    if (!sel.options.length) {
+      for (const c of s.configs) sel.add(new Option(c, c, false, c === "crab_discover.json"));
+    }
+  } catch (e) { $("#status").textContent = "status error: " + e.message; }
+}
+
+async function refreshRuns() {
+  try {
+    const runs = await api("/runs");
+    $("#runs").innerHTML = runs.map((r) => `<tr>
+      <td>${esc(r.name)}</td><td class="${esc(r.status)}">${esc(r.status)}</td>
+      <td class="num">${fmtStep(r.step)}</td><td class="num">${r.sps ?? "–"}</td>
+      <td class="num">${fmt(r.ret)}</td><td class="num">${fmt(r.eval_return)}</td><td class="num">${fmt(r.fall_rate)}</td>
+      <td>${esc(r.curriculum ?? "")}</td><td class="muted">${esc((r.started_at || "").replace("T", " ").slice(0, 16))}</td>
+      <td><button class="secondary" data-log="${esc(r.name)}">log</button>
+          ${r.status === "running" ? `<button data-stop="${esc(r.name)}">stop</button>` : ""}</td></tr>`).join("");
+  } catch (e) { msg("runs error: " + e.message, true); }
+}
+
+async function refreshLog() {
+  if (!logRun) return;
+  const pre = $("#log");
+  const atBottom = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 20;
+  try { pre.textContent = await api(`/runs/${encodeURIComponent(logRun)}/log?lines=300`); }
+  catch (e) { pre.textContent = "log error: " + e.message; }
+  if (atBottom) pre.scrollTop = pre.scrollHeight;
+}
+
+$("#runs").addEventListener("click", async (ev) => {
+  const t = ev.target;
+  if (t.dataset.log) {
+    logRun = t.dataset.log; $("#logname").textContent = logRun; $("#logbox").hidden = false;
+    $("#log").textContent = ""; await refreshLog(); $("#log").scrollTop = $("#log").scrollHeight;
+  } else if (t.dataset.stop && confirm(`Stop ${t.dataset.stop}?`)) {
+    try { await api(`/runs/${encodeURIComponent(t.dataset.stop)}/stop`, { method: "POST" }); msg(`stopping ${t.dataset.stop}`); }
+    catch (e) { msg(e.message, true); }
+    refreshRuns();
+  }
+});
+$("#closelog").addEventListener("click", () => { logRun = null; $("#logbox").hidden = true; });
+
+$("#start").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const extra = {};
+  if (f.get("init_std")) extra.init_std = parseFloat(f.get("init_std"));
+  if (f.get("num_envs")) extra.num_envs = parseInt(f.get("num_envs"), 10);
+  if (f.get("seed")) extra.seed = parseInt(f.get("seed"), 10);
+  const body = {
+    config: f.get("config"), run_name: f.get("run_name"), randomize: f.get("randomize") === "on",
+    total_timesteps: parseInt(f.get("total_timesteps"), 10), init_checkpoint: f.get("init_checkpoint") || null,
+    extra_args: extra,
+  };
+  try {
+    const r = await api("/runs", { method: "POST", body: JSON.stringify(body) });
+    msg(`started ${r.name} (pid ${r.pid})`);
+    refreshRuns(); refreshStatus();
+  } catch (e) { msg(e.message, true); }
+});
+
+function tick() { refreshRuns(); refreshStatus(); refreshLog(); }
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>
